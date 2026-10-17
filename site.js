@@ -1,51 +1,183 @@
 const escapeHtml = (value) =>
   String(value ?? "").replace(
     /[&<>"']/g,
-    (c) =>
-      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
-        c
-      ],
+    (char) =>
+      ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;",
+      })[char],
   );
-const dateText = (value) =>
-  new Date(`${value}T12:00:00`).toLocaleDateString(undefined, {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
-function reviewCard(book) {
-  const cover = book.cover
-    ? `style="background-image:url('${escapeHtml(book.cover)}')"`
-    : "";
-  const stars =
-    "★".repeat(Math.max(0, Math.min(5, Number(book.rating) || 0))) +
-    "☆".repeat(5 - Math.max(0, Math.min(5, Number(book.rating) || 0)));
-  return `<article class="review-card"><a class="cover-link ${book.cover ? "has-cover" : ""}" ${cover} href="review.html?book=${encodeURIComponent(book.slug)}" aria-label="Read review of ${escapeHtml(book.title)}"><span class="cover-art">${escapeHtml(book.title)}<small>${escapeHtml(book.author)}</small></span><span class="genre-label">${escapeHtml(book.genre)}</span></a><div class="review-meta">${escapeHtml(book.genre)} · ${dateText(book.date)}</div><h3><a href="review.html?book=${encodeURIComponent(book.slug)}">${escapeHtml(book.title)}</a></h3><div class="stars" aria-label="${Number(book.rating)} out of 5 stars">${stars}</div><p>${escapeHtml(book.summary)}</p></article>`;
+
+const dateText = (value) => {
+  if (!value) return "";
+  const date = new Date(`${value}T12:00:00`);
+  return Number.isNaN(date.getTime())
+    ? escapeHtml(value)
+    : date.toLocaleDateString(undefined, {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+      });
+};
+
+const starsFor = (rating) => {
+  const count = Math.max(0, Math.min(5, Number(rating) || 0));
+  return "★".repeat(count) + "☆".repeat(5 - count);
+};
+
+function safeExternalUrl(value, allowedHost) {
+  try {
+    const url = new URL(value);
+    if (url.protocol !== "https:") return "";
+    const host = url.hostname.toLowerCase();
+    if (
+      allowedHost === "amazon" &&
+      (host === "amzn.to" || /(^|\.)amazon\.[a-z.]+$/.test(host))
+    )
+      return url.href;
+    if (
+      allowedHost === "goodreads" &&
+      (host === "goodreads.com" || host.endsWith(".goodreads.com"))
+    )
+      return url.href;
+  } catch {
+    /* An invalid optional link is simply hidden. */
+  }
+  return "";
 }
+
+function coverPath(value) {
+  const cover = String(value || "");
+  return cover.startsWith("data:image/") || /^[a-z0-9_./-]+$/i.test(cover)
+    ? cover
+    : "";
+}
+
+function paragraphs(text) {
+  return String(text || "")
+    .trim()
+    .split(/\n\s*\n/)
+    .filter(Boolean)
+    .map(
+      (paragraph) =>
+        `<p>${escapeHtml(paragraph)
+          .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+          .replace(/\n/g, "<br>")}</p>`,
+    )
+    .join("");
+}
+
+function reviewCard(book) {
+  const cover = coverPath(book.cover);
+  const coverStyle = cover
+    ? `style="background-image:url('${escapeHtml(cover)}')"`
+    : "";
+  const reviewUrl = `review.html?book=${encodeURIComponent(book.slug)}`;
+  return `<article class="review-card">
+    <a class="cover-link ${cover ? "has-cover" : ""}" ${coverStyle} href="${reviewUrl}" aria-label="Read review of ${escapeHtml(book.title)}">
+      <span class="cover-art">${escapeHtml(book.title)}<small>${escapeHtml(book.author)}</small></span>
+      <span class="genre-label">${escapeHtml(book.genre)}</span>
+    </a>
+    <div class="review-meta">${escapeHtml(book.genre)} · ${dateText(book.date)}</div>
+    <h3><a href="${reviewUrl}">${escapeHtml(book.title)}</a></h3>
+    <div class="stars" aria-label="${Number(book.rating)} out of 5 stars">${starsFor(book.rating)}</div>
+    <p>${escapeHtml(book.summary)}</p>
+  </article>`;
+}
+
 async function readBooks() {
   const response = await fetch("posts.json");
   if (!response.ok) throw Error("Unable to load reviews");
   return (await response.json()).sort((a, b) => b.date.localeCompare(a.date));
 }
+
+function detailLink(label, href, className = "review-action") {
+  return `<a class="${className}" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`;
+}
+
+function renderReviewDetail(book, detail) {
+  const cover = coverPath(book.cover);
+  const amazonUrl = safeExternalUrl(book.amazonUrl, "amazon");
+  const goodreadsUrl = safeExternalUrl(book.goodreadsUrl, "goodreads");
+  const tropes = String(book.tropes || "")
+    .split("\n")
+    .map((item) => item.trim())
+    .filter(Boolean);
+  const metadata = [
+    book.publicationDate &&
+      `<div><dt>Publishing date</dt><dd>${escapeHtml(book.publicationDate)}</dd></div>`,
+    book.publisher &&
+      `<div><dt>Publisher</dt><dd>${escapeHtml(book.publisher)}</dd></div>`,
+    book.genre &&
+      `<div><dt>Genres</dt><dd>${escapeHtml(book.genre)}</dd></div>`,
+  ]
+    .filter(Boolean)
+    .join("");
+
+  document.title = `${book.title} by ${book.author} — Your Book Blog`;
+  const description = document.querySelector('meta[name="description"]');
+  if (description)
+    description.content =
+      book.summary || `A book review of ${book.title} by ${book.author}.`;
+
+  detail.innerHTML = `
+    <a class="text-link review-back" href="reviews.html">← All reviews</a>
+    <article class="review-article">
+      <header class="review-title-block">
+        <p class="eyebrow">${escapeHtml(book.genre || "BOOK REVIEW")} · ${dateText(book.date)}</p>
+        <h1>Book Review: ${escapeHtml(book.title)} by ${escapeHtml(book.author)}</h1>
+        <p class="review-byline">A review from Your Book Blog</p>
+        <div class="review-actions">
+          ${goodreadsUrl ? detailLink("Add to Goodreads", goodreadsUrl) : ""}
+          ${amazonUrl ? detailLink(book.amazonAffiliate ? "View this book on Amazon · affiliate link" : "View this book on Amazon", amazonUrl, "review-action amazon-action") : ""}
+        </div>
+      </header>
+
+      <div class="review-overview">
+        ${cover ? `<figure class="review-cover-frame"><img class="review-cover" src="${escapeHtml(cover)}" alt="Cover of ${escapeHtml(book.title)}" /><figcaption>${escapeHtml(book.title)} by ${escapeHtml(book.author)}</figcaption></figure>` : ""}
+        <div class="review-facts">
+          ${book.contentWarnings ? `<section class="review-fact"><h2>Content warnings</h2><p>${escapeHtml(book.contentWarnings).replace(/\n/g, "<br>")}</p></section>` : ""}
+          ${metadata ? `<dl class="review-metadata">${metadata}</dl>` : ""}
+          ${book.summary ? `<section class="quick-thoughts"><h2>Quick thoughts</h2><p>${escapeHtml(book.summary)}</p></section>` : ""}
+          <section class="rating-panel"><h2>Rating</h2><p class="stars" aria-label="${Number(book.rating)} out of 5 stars">${starsFor(book.rating)}</p></section>
+          ${book.disclosure ? `<p class="review-disclosure">${escapeHtml(book.disclosure)}</p>` : ""}
+          ${amazonUrl && book.amazonAffiliate ? `<p class="affiliate-disclosure">This post contains an Amazon affiliate link. As an Amazon Associate I earn from qualifying purchases.</p>` : ""}
+        </div>
+      </div>
+
+      ${tropes.length ? `<section class="trope-guide"><p class="eyebrow">LITERARY TROPE GUIDE</p><ul>${tropes.map((trope) => `<li>${escapeHtml(trope)}</li>`).join("")}</ul></section>` : ""}
+      ${book.bookDescription ? `<section class="review-prose about-book"><p class="eyebrow">ABOUT THIS BOOK</p>${paragraphs(book.bookDescription)}</section>` : ""}
+      <section class="review-prose my-review"><p class="eyebrow">MY REVIEW</p>${paragraphs(book.body)}</section>
+      <section class="review-end-rating"><p class="eyebrow">MY RATING</p><p class="stars" aria-label="${Number(book.rating)} out of 5 stars">${starsFor(book.rating)}</p></section>
+      <a class="text-link review-back-bottom" href="reviews.html">← Find another book</a>
+    </article>`;
+}
+
 document.addEventListener("DOMContentLoaded", async () => {
   document
     .querySelectorAll("[data-year]")
-    .forEach((x) => (x.textContent = new Date().getFullYear()));
-  const toggle = document.querySelector(".menu-toggle"),
-    nav = document.querySelector("#main-nav");
+    .forEach((element) => (element.textContent = new Date().getFullYear()));
+  const toggle = document.querySelector(".menu-toggle");
+  const nav = document.querySelector("#main-nav");
   if (toggle && nav)
     toggle.addEventListener("click", () => {
       const open = nav.classList.toggle("open");
       toggle.setAttribute("aria-expanded", String(open));
     });
+
   try {
     const books = await readBooks();
     const latest = document.querySelector("#latest-reviews");
     if (latest) latest.innerHTML = books.slice(0, 3).map(reviewCard).join("");
+
     const all = document.querySelector("#all-reviews");
     if (all) {
-      const search = document.querySelector("#review-search"),
-        select = document.querySelector("#genre-select"),
-        empty = document.querySelector("#no-reviews");
+      const search = document.querySelector("#review-search");
+      const select = document.querySelector("#genre-select");
+      const empty = document.querySelector("#no-reviews");
       const fixedGenres = [
         "Adult Fiction",
         "Fantasy",
@@ -61,29 +193,33 @@ document.addEventListener("DOMContentLoaded", async () => {
         "Young Adult Reviews",
       ];
       const genres = [
-        ...new Set([...fixedGenres, ...books.map((b) => b.genre)]),
+        ...new Set([...fixedGenres, ...books.map((book) => book.genre)]),
       ].sort();
-      genres.forEach((g) =>
+      genres.forEach((genre) =>
         select.insertAdjacentHTML(
           "beforeend",
-          `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`,
+          `<option value="${escapeHtml(genre)}">${escapeHtml(genre)}</option>`,
         ),
       );
       const requested = new URLSearchParams(location.search).get("category");
       if (requested) {
         const matching =
-          genres.find((g) => g.toLowerCase() === requested.toLowerCase()) ||
-          genres.find((g) => g.toLowerCase().includes(requested.toLowerCase()));
+          genres.find(
+            (genre) => genre.toLowerCase() === requested.toLowerCase(),
+          ) ||
+          genres.find((genre) =>
+            genre.toLowerCase().includes(requested.toLowerCase()),
+          );
         if (matching) select.value = matching;
       }
       const draw = () => {
-        const term = search.value.trim().toLowerCase(),
-          chosen = select.value;
+        const term = search.value.trim().toLowerCase();
+        const chosen = select.value;
         const visible = books.filter(
-          (b) =>
+          (book) =>
             (chosen === "*" ||
-              b.genre.toLowerCase().includes(chosen.toLowerCase())) &&
-            `${b.title} ${b.author} ${b.genre} ${b.summary}`
+              book.genre.toLowerCase().includes(chosen.toLowerCase())) &&
+            `${book.title} ${book.author} ${book.genre} ${book.summary}`
               .toLowerCase()
               .includes(term),
         );
@@ -94,38 +230,26 @@ document.addEventListener("DOMContentLoaded", async () => {
       select.addEventListener("change", draw);
       draw();
     }
+
     const detail = document.querySelector("#review-detail");
     if (detail) {
-      const slug = new URLSearchParams(location.search).get("book"),
-        book = books.find((b) => b.slug === slug);
-      if (!book) {
+      const slug = new URLSearchParams(location.search).get("book");
+      const book = books.find((item) => item.slug === slug);
+      if (book) renderReviewDetail(book, detail);
+      else
         detail.innerHTML =
           '<p class="eyebrow">BOOK REVIEW</p><h1>We could not find that review.</h1><a class="text-link" href="reviews.html">Back to the bookshelf →</a>';
-      } else {
-        document.title = `${book.title} by ${book.author} — Between the Pages`;
-        document.querySelector('meta[name="description"]').content =
-          book.summary;
-        const stars =
-          "★".repeat(Number(book.rating)) + "☆".repeat(5 - Number(book.rating));
-        const paragraphs = book.body
-          .split(/\n\s*\n/)
-          .map(
-            (p) =>
-              `<p>${escapeHtml(p)
-                .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
-                .replace(/\n/g, "<br>")}</p>`,
-          )
-          .join("");
-        detail.innerHTML = `<a class="text-link" href="reviews.html">← All reviews</a><p class="eyebrow" style="margin-top:2rem">${escapeHtml(book.genre)} · ${dateText(book.date)}</p><h1>${escapeHtml(book.title)}</h1><p class="review-author">by ${escapeHtml(book.author)}</p><div class="stars" aria-label="${Number(book.rating)} out of 5 stars">${stars}</div><p class="review-summary">${escapeHtml(book.summary)}</p>${book.cover ? `<img class="review-cover" src="${escapeHtml(book.cover)}" alt="Cover of ${escapeHtml(book.title)}">` : ""}<div class="review-body">${paragraphs}</div><a class="text-link" href="reviews.html">← Find another book</a>`;
-      }
     }
-  } catch (error) {
+  } catch {
     document
       .querySelectorAll("#latest-reviews,#all-reviews")
-      .forEach(
-        (el) =>
-          (el.innerHTML =
-            '<p class="loading">Reviews are not available right now. Please try again later.</p>'),
-      );
+      .forEach((element) => {
+        element.innerHTML =
+          '<p class="loading">Reviews are not available right now. Please try again later.</p>';
+      });
+    const detail = document.querySelector("#review-detail");
+    if (detail)
+      detail.innerHTML =
+        '<p class="loading">This review could not be loaded. Please refresh the page and try again.</p>';
   }
 });

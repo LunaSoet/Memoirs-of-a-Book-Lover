@@ -1,59 +1,129 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Browse every book review and reading list.">
-  <title>Book Reviews — Your Book Blog</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="site.css">
-</head>
-<body>
-  <div class="topline"><span>✿</span> A happy place for people who love books</div>
-  <header class="site-header">
-    <div class="social-mini">
-      <a href="https://instagram.com/yourusername">ig</a>
-      <a href="https://pinterest.com/yourusername">p</a>
-      <a href="https://goodreads.com/yourusername">g</a>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Browse every book review and reading list."
+    />
+    <title>Book Reviews — Memoirs of a Book Lover</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="site.css" />
+  </head>
+  <body>
+    <div class="topline">
+      <span>✿</span>
+      A happy place for people who love books
+      <span>✿</span>
     </div>
-    <a class="logo" href="index.html"><span>Your Book Blog</span><small>A BOOKISH LITTLE CORNER</small></a>
-    <a class="header-cta" href="index.html#latest">Home <span>↗</span></a>
-    <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
-    <nav id="main-nav">
-      <a href="index.html">Home</a>
-      <a class="active" href="reviews.html">Reviews</a>
+    <header class="site-header">
+      <div class="social-mini">
+        <a href="https://instagram.com/memoirs_of_a_book_lover">ig</a>
+        <a href="https://pinterest.com/yourusername">p</a>
+        <a href="https://goodreads.com/memoirsofabooklover">g</a>
+        <a href="https://fable.co/fabler/luna-168401973310">f</a>
+        <a href="https://tiktok.com/@memoirs_of_a_book_lover">t</a>
+      </div>
+      <a class="logo" href="index.html"
+        ><span>Memoirs of a Book Lover</span><small>A BOOKISH LITTLE CORNER</small></a
+      >
+      <a class="header-cta" href="index.html#latest">Home <span>→</span></a>
+      <button
+        class="menu-toggle"
+        aria-expanded="false"
+        aria-controls="main-nav"
+      >
+        Menu
+      </button>
+      <nav id="main-nav">
+        <a href="index.html">Home </a>
+        <a class="active" href="reviews.html">Reviews</a>
+        <a href="index.html#about">My story</a>
+        <a href="index.html#community">Bookish things</a>
+        <a href="index.html#contact-choice">Contact</a>
+    </header>
+    <main class="archive section">
+      <p class="eyebrow">THE BOOKSHELF</p>
+      <h1>Book reviews.</h1>
+      <p class="archive-intro">
+        Honest thoughts on stories I’ve loved, stories that surprised me, and
+        the occasional book I’m still thinking about.
+      </p>
+      <div class="review-filters">
+        <label class="visually-hidden" for="review-search"
+          >Search reviews</label
+        >
+        <input
+          id="review-search"
+          type="search"
+          placeholder="Search by title, author or genre"
+        />
+        <label class="visually-hidden" for="genre-select"
+          >Filter by genre</label
+        >
+        <select id="genre-select">
+          <option value="*">All genres</option>
+        </select>
+      </div>
+      <div class="review-grid" id="all-reviews">
+        <p class="loading">Opening the bookshelf…</p>
+      </div>
+      <p class="empty" id="no-reviews" hidden>
+        No reviews found. Try another search or genre.
+      </p>
+    </main>
+   <footer class="footer">
+  <a class="logo footer-logo" href="index.html">
+    <span data-site-title>Memoirs of a Book Lover</span>
+    <small data-site-tagline>A BOOKISH LITTLE CORNER</small>
+  </a>
+
+  <div class="footer-social" id="social-links">
+    <p>FOLLOW THE BOOKISH BITS</p>
+    <a data-social="instagram" href="https://instagram.com/memoirs_of_a_book_lover">
+      Instagram
+    </a>
+    <a data-social="pinterest" href="https://pinterest.com/yourusername">
+      Pinterest
+    </a>
+    <a data-social="goodreads" href="https://goodreads.com/memoirsofabooklover">
+      Goodreads
+    </a>
+    <a data-social="fable" href="https://fable.co/fabler/luna-168401973310">
+      Fable
+    </a>
+    <a data-social="tiktok" href="https://tiktok.com/@memoirs_of_a_book_lover">
+      TikTok
+    </a>
+  </div>
+
+  <div class="footer-social">
+    <p>EXPLORE</p>
+    <a href="reviews.html">Book reviews</a>
+      <a href="review-policy.html">Review Policy</a>
+      <a href="working-with-me.html">Working with me</a>
+      <a href="recipes.html">Recipes</a>
+      <a href="projects.html">Projects</a>
+      <a href="videos.html">Videos</a>
       <a href="index.html#about">My story</a>
-      <a href="index.html#community">Bookish things</a>
-      <a href="index.html#contact">Contact</a>
-    </nav>
-  </header>
-  <main class="archive section">
-    <p class="eyebrow">THE BOOKSHELF</p>
-    <h1>Book reviews.</h1>
-    <p class="archive-intro">Honest thoughts on stories I’ve loved, stories that surprised me, and the occasional book I’m still thinking about.</p>
-    <div class="review-filters">
-      <label class="visually-hidden" for="review-search">Search reviews</label>
-      <input id="review-search" type="search" placeholder="Search by title, author or genre">
-      <label class="visually-hidden" for="genre-select">Filter by genre</label>
-      <select id="genre-select"><option value="*">All genres</option></select>
-    </div>
-    <div class="review-grid" id="all-reviews">
-      <p class="loading">Opening the bookshelf…</p>
-    </div>
-    <p class="empty" id="no-reviews" hidden>No reviews found. Try another search or genre.</p>
-  </main>
-  <footer class="footer">
-    <a class="logo footer-logo" href="index.html"><span>Your Book Blog</span><small>A BOOKISH LITTLE CORNER</small></a>
-    <div class="footer-social">
-      <p>FOLLOW ALONG</p>
-      <a href="https://instagram.com/yourusername">Instagram</a>
-      <a href="https://pinterest.com/yourusername">Pinterest</a>
-      <a href="https://goodreads.com/yourusername">Goodreads</a>
-    </div>
-    <small class="copyright">© <span data-year></span> Your Book Blog</small>
+      <a href="index.html#contact-choice">Contact</a>
+  </div>
+
+   <small class="copyright">COPYRIGHT
+  © <span data-year></span>
+  <span data-site-title>Memoirs of a Book Lover</span>
+  · Made with love and a library card
+  · <a href="privacy.html">Privacy policy</a>
+  · <a href="terms.html">Terms &amp; conditions</a>
+  </small>
+
   </footer>
-  <script src="site.js"></script>
-</body>
-</html>
+    <script src="site.js"></script>
+    </body>
+  </html>

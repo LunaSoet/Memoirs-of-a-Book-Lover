@@ -1,53 +1,69 @@
+/* SITE-WIDE COLOURS: change these first to update the general site palette. */
 :root {
-  --ink: #352e3a;
-  --plum: #695874;
-  --rose: #c77e8d;
-  --pink: #f3e4e6;
-  --cream: #fffaf5;
-  --paper: #fff;
-  --sage: #8b9e83;
-  --gold: #e5bf70;
-  --line: #e8dad4;
+  --ink: #372b40;    /* Main text and headings */
+  --plum: #261f31;   /* Dark backgrounds, buttons, and footer */
+  --rose: #a12c78;   /* Accent colour for links, arrows, and hover states */
+  --pink: #a88e9f;   /* Quote banner background */
+  --cream: #fffaf5;  /* Main page background */
+  --paper: #fff;     /* White cards and form fields */
+  --sage: #776582;   /* Small section labels and review details */
+  --gold: #d08942;   /* Gold accent colour */
+  --line: #e8dad4;   /* Borders and divider lines */
+
+  /* FONT SETTINGS: these are typefaces, not colours. */
   --serif: "Playfair Display", Georgia, serif;
   --sans: "DM Sans", Arial, sans-serif;
 }
+
 * {
   box-sizing: border-box;
 }
+
 html {
   scroll-behavior: smooth;
 }
+
+/* PAGE COLOURS: the main background and default text colour. */
 body {
   margin: 0;
   background: var(--cream);
   color: var(--ink);
   font: 16px/1.65 var(--sans);
 }
+
+/* GENERAL LINK COLOURS: links inherit text colour; hover uses the rose accent. */
 a {
   color: inherit;
   text-decoration: none;
 }
+
 a:hover {
   color: var(--rose);
 }
+
+/* ANNOUNCEMENT BAR: bar background, announcement text, accent, and link colours. */
 .topline {
   background: var(--plum);
-  color: #fff;
+  color: #ece6e6;
   text-align: center;
   padding: 0.58rem 1rem;
   font-size: 0.68rem;
   letter-spacing: 0.1em;
 }
+
 .topline > span {
-  color: #f2c7bd;
+  color: #a06285;
   margin-right: 0.4rem;
 }
+
 .topline a {
   margin-left: 1rem;
-  color: #f6d99e;
+  color: #c4c5cf;
   text-decoration: underline;
-  text-underline-offset: 3px;
+  text-underline-offset: 4px;
 }
+
+/* HEADER LAYOUT: positions the logo, social icons, and navigation. */
 .site-header {
   max-width: 1180px;
   margin: auto;
@@ -56,47 +72,58 @@ a:hover {
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
 }
+
 .social-mini {
   display: flex;
   gap: 0.55rem;
 }
+
+/* HEADER SOCIAL ICON COLOURS: circle background and icon text. */
 .social-mini a {
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: #f0e6e3;
+  background: #a88e9f;
   color: var(--plum);
   display: grid;
   place-items: center;
   font: 600 0.7rem var(--serif);
 }
+
 .logo {
   display: flex;
   flex-direction: column;
   align-items: center;
   line-height: 1;
 }
+
+/* HEADER LOGO COLOURS: main logo text and small subtitle. */
 .logo > span {
   font: 600 2.25rem var(--serif);
   letter-spacing: -0.045em;
   color: var(--plum);
 }
+
 .logo small {
   font-size: 0.56rem;
   letter-spacing: 0.2em;
   color: var(--rose);
   margin-top: 0.52rem;
 }
+
 .header-cta {
   justify-self: end;
   font-size: 0.73rem;
   letter-spacing: 0.07em;
   text-transform: uppercase;
 }
+
 .header-cta span {
   margin-left: 0.5rem;
   color: var(--rose);
 }
+
+/* HEADER NAVIGATION COLOURS: divider and active/hover link colours. */
 .site-header nav {
   grid-column: 1/-1;
   border-top: 1px solid var(--line);
@@ -109,17 +136,22 @@ a:hover {
   letter-spacing: 0.11em;
   text-transform: uppercase;
 }
+
 .site-header nav a {
   padding: 0.35rem 0;
 }
+
 .site-header nav a:hover,
 .site-header nav a.active {
   color: var(--rose);
   border-bottom: 1px solid var(--rose);
 }
+
 .menu-toggle {
   display: none;
 }
+
+/* HERO SECTION LAYOUT: position and spacing for the opening section. */
 .hero {
   max-width: 1180px;
   margin: 1.3rem auto 0;
@@ -130,9 +162,12 @@ a:hover {
   align-items: center;
   min-height: 510px;
 }
+
 .hero-copy {
   padding: 2.4rem 1.5rem 2.5rem 4.1rem;
 }
+
+/* SMALL SECTION LABEL COLOUR: labels such as “A LITTLE INTRODUCTION”. */
 .eyebrow {
   font-size: 0.63rem;
   font-weight: 700;
@@ -140,45 +175,56 @@ a:hover {
   color: var(--sage);
   margin: 0 0 1rem;
 }
+
+/* HERO INTRO COLOURS: main heading and highlighted italic text. */
 .hero h1 {
   font: 600 clamp(3.5rem, 5.2vw, 4.8rem)/0.99 var(--serif);
   letter-spacing: -0.055em;
   margin: 0;
   color: var(--ink);
 }
+
 .hero h1 i {
   font-weight: 500;
   color: var(--rose);
 }
+
 .hero-copy > p:not(.eyebrow) {
   max-width: 430px;
-  color: #726b72;
+  color: #756e76;
   margin: 1.4rem 0 1.6rem;
 }
+
+/* MAIN BUTTON COLOURS: button background/text and hover background/text. */
 .button {
   display: inline-flex;
   align-items: center;
   gap: 2rem;
   background: var(--plum);
-  color: white;
+  color: rgb(249, 246, 246);
   padding: 0.83rem 1.15rem;
   font-size: 0.68rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
+
 .button:hover {
   background: var(--rose);
-  color: white;
+  color: rgb(247, 245, 245);
 }
+
 .hero-signoff {
   font: italic 0.83rem var(--serif);
   color: var(--muted, #756e76);
   margin-top: 1.1rem;
 }
+
 .hero-signoff span {
   color: var(--rose);
   margin-left: 0.4rem;
 }
+
+/* HERO ILLUSTRATION COLOURS: background, window, shelf, books, vase, stems, flowers. */
 .hero-art {
   height: 450px;
   position: relative;
@@ -189,6 +235,7 @@ a:hover {
   width: 100%;
   justify-self: end;
 }
+
 .art-window {
   position: absolute;
   left: 17%;
@@ -199,6 +246,7 @@ a:hover {
   border-bottom: 0;
   border-radius: 50% 50% 0 0;
 }
+
 .art-window:after {
   content: "";
   position: absolute;
@@ -208,6 +256,7 @@ a:hover {
   height: 9px;
   background: #fff8;
 }
+
 .art-window span {
   position: absolute;
   top: 14%;
@@ -218,6 +267,7 @@ a:hover {
   border-radius: 50%;
   box-shadow: 0 0 38px #fff1b8;
 }
+
 .art-shelf {
   position: absolute;
   left: 9%;
@@ -227,12 +277,15 @@ a:hover {
   background: #906e6b;
   box-shadow: 0 7px 0 #7b5c62;
 }
+
 .art-book {
   position: absolute;
   bottom: 27%;
   border-radius: 4px 4px 0 0;
   box-shadow: inset 4px 0 #fff5;
 }
+
+/* HERO BOOK COLOURS: change each background to recolour one book. */
 .book-a {
   height: 24%;
   width: 14%;
@@ -240,13 +293,15 @@ a:hover {
   background: #a86370;
   transform: rotate(-8deg);
 }
+
 .book-b {
   height: 27%;
   width: 14%;
   left: 34%;
-  background: #657f71;
+  background: #669c7f;
   transform: rotate(5deg);
 }
+
 .book-c {
   height: 23%;
   width: 13%;
@@ -254,6 +309,8 @@ a:hover {
   background: #d1a65e;
   transform: rotate(-3deg);
 }
+
+/* HERO VASE COLOURS: vase body and vase rim. */
 .art-vase {
   position: absolute;
   z-index: 2;
@@ -264,6 +321,7 @@ a:hover {
   background: #c47e87;
   border-radius: 23% 23% 42% 42%;
 }
+
 .art-vase:before {
   content: "";
   position: absolute;
@@ -274,6 +332,8 @@ a:hover {
   background: #b46e7a;
   border-radius: 5px 5px 0 0;
 }
+
+/* HERO FLOWER COLOURS: stems and flower heads. */
 .art-stem {
   position: absolute;
   z-index: 1;
@@ -281,16 +341,19 @@ a:hover {
   bottom: 38%;
   width: 3px;
   height: 28%;
-  background: #73856d;
+  background: #749869;
   transform-origin: bottom;
 }
+
 .stem-a {
   transform: rotate(-19deg);
 }
+
 .stem-b {
   transform: rotate(18deg);
   height: 31%;
 }
+
 .art-flower {
   position: absolute;
   z-index: 3;
@@ -298,15 +361,18 @@ a:hover {
   font-size: 2.8rem;
   text-shadow: 0 2px #ad6f75;
 }
+
 .flower-a {
   right: 30%;
   top: 21%;
 }
+
 .flower-b {
   right: 17%;
   top: 28%;
   color: #f4d18f;
 }
+
 .art-caption {
   position: absolute;
   bottom: 6%;
@@ -317,6 +383,8 @@ a:hover {
   font-size: 0.53rem;
   letter-spacing: 0.25em;
 }
+
+/* CATEGORY STRIP COLOURS: background, divider lines, and separator dots. */
 .category-ribbon {
   border-block: 1px solid var(--line);
   background: #fffdf9;
@@ -329,24 +397,32 @@ a:hover {
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
+
 .category-ribbon span {
   color: var(--rose);
   font-size: 0.7rem;
 }
+
+/* SHARED SECTION WIDTH AND SPACING: used by several page sections. */
 .section {
   max-width: 1080px;
   margin: auto;
   padding: 5.2rem 2rem;
 }
+
+/* INTRO SECTION: the bottom divider uses the --line colour. */
 .welcome {
   border-bottom: 1px solid var(--line);
 }
+
 .welcome-row {
   display: grid;
   grid-template-columns: 0.72fr 1.28fr;
   gap: 5rem;
   align-items: center;
 }
+
+/* SHARED LARGE HEADINGS: welcome, community, FAQ, and contact heading styles. */
 .welcome h2,
 .community h2,
 .faq h2,
@@ -355,15 +431,19 @@ a:hover {
   letter-spacing: -0.045em;
   margin: 0;
 }
+
 .welcome-row > div:last-child > p:not(.eyebrow) {
   max-width: 650px;
   color: #69626b;
   font: 1.05rem/1.8 var(--serif);
   margin: 1rem 0 1.3rem;
 }
+
+/* ABOUT PHOTO FRAME COLOURS: placeholder background, frame, and decorative text. */
 .portrait-frame {
   max-width: 295px;
 }
+
 .portrait-placeholder {
   height: 315px;
   background: linear-gradient(160deg, #efdde3 0 48%, #c9d0bc 48%);
@@ -374,6 +454,7 @@ a:hover {
   outline: 1px solid var(--line);
   box-shadow: 0 7px 24px #51404b16;
 }
+
 .portrait-placeholder span {
   font: 600 1.4rem/1.5 var(--serif);
   text-align: center;
@@ -381,6 +462,7 @@ a:hover {
   color: #786178;
   transform: rotate(-7deg);
 }
+
 .portrait-placeholder b {
   position: absolute;
   right: 16px;
@@ -389,6 +471,7 @@ a:hover {
   font-weight: 400;
   color: #c47e87;
 }
+
 .portrait-frame > small {
   display: block;
   text-align: center;
@@ -396,6 +479,8 @@ a:hover {
   color: #81777e;
   margin-top: 0.8rem;
 }
+
+/* TEXT LINKS: underline colour and arrow accent colour. */
 .text-link {
   display: inline-flex;
   gap: 0.8rem;
@@ -406,33 +491,42 @@ a:hover {
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
+
 .text-link span {
   color: var(--rose);
 }
+
 .latest {
   padding-top: 4rem;
 }
+
 .section-head {
   display: flex;
   justify-content: space-between;
   align-items: end;
   margin-bottom: 1.8rem;
 }
+
 .section-head h2 {
   font: 500 3.2rem/1 var(--serif);
   letter-spacing: -0.04em;
   margin: 0;
 }
+
 .review-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.4rem;
 }
+
+/* REVIEW CARDS: white card background and soft shadow. */
 .review-card {
   background: #fff;
   padding: 11px 11px 1.1rem;
   box-shadow: 0 7px 26px #56434b10;
 }
+
+/* BOOK COVER PLACEHOLDERS: background, illustrated cover, and genre label colours. */
 .cover-link {
   display: block;
   height: 300px;
@@ -442,9 +536,11 @@ a:hover {
   background-size: cover;
   background-position: center;
 }
+
 .cover-link.has-cover:before {
   display: none;
 }
+
 .cover-link:before {
   content: "";
   position: absolute;
@@ -454,6 +550,7 @@ a:hover {
   box-shadow: 6px 7px 14px #48374742;
   border: 1px solid #ffffff7a;
 }
+
 .cover-art {
   position: absolute;
   z-index: 1;
@@ -468,14 +565,17 @@ a:hover {
   padding: 0.5rem;
   text-shadow: 0 1px 4px #0003;
 }
+
 .cover-art small {
   font: 500 0.5rem var(--sans);
   letter-spacing: 0.12em;
   margin-top: 0.8rem;
 }
+
 .cover-link.has-cover .cover-art {
   display: none;
 }
+
 .cover-link .genre-label {
   position: absolute;
   z-index: 2;
@@ -488,38 +588,51 @@ a:hover {
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
+
+/* ALTERNATING REVIEW COVER COLOURS: these set fallback colours for review cards. */
 .review-card:nth-child(3n + 2) .cover-link {
   background-color: #dce5df;
 }
+
 .review-card:nth-child(3n + 2) .cover-link:before {
-  --cover: #607e74;
+  --cover: #6c998a;
 }
+
 .review-card:nth-child(3n + 3) .cover-link {
   background-color: #f1e1d6;
 }
+
 .review-card:nth-child(3n + 3) .cover-link:before {
   --cover: #b87479;
 }
+
+/* REVIEW LABEL COLOUR: category/date text above the review title. */
 .review-meta {
   font-size: 0.62rem;
   letter-spacing: 0.09em;
   text-transform: uppercase;
   color: var(--sage);
 }
+
 .review-card h3 {
   font: 600 1.42rem/1.2 var(--serif);
   margin: 0.4rem 0;
 }
+
 .review-card p {
   font-size: 0.83rem;
   color: #746c74;
   margin: 0.4rem 0;
 }
+
+/* STAR RATING COLOUR. */
 .stars {
-  color: #d8a742;
+  color: #94943b;
   letter-spacing: 0.12em;
   font-size: 0.83rem;
 }
+
+/* QUOTE BANNER COLOURS: background, quotation mark, quote, and attribution. */
 .quote-band {
   position: relative;
   max-width: 1080px;
@@ -529,6 +642,7 @@ a:hover {
   text-align: center;
   overflow: hidden;
 }
+
 .quote-mark {
   position: absolute;
   left: 6%;
@@ -536,6 +650,7 @@ a:hover {
   font: 15rem var(--serif);
   color: #fff5;
 }
+
 .quote-band blockquote {
   position: relative;
   max-width: 750px;
@@ -543,35 +658,45 @@ a:hover {
   font: italic 2rem/1.35 var(--serif);
   color: #534351;
 }
+
 .quote-band p {
   font-size: 0.59rem;
   letter-spacing: 0.18em;
   color: #795d6c;
   margin: 1.4rem 0 0;
 }
+
+/* COMMUNITY SECTION LAYOUT AND INTRO TEXT COLOUR. */
 .community {
   display: grid;
   grid-template-columns: 0.85fr 1.15fr;
   gap: 4rem;
   align-items: center;
 }
+
 .community h2 {
   margin-bottom: 0.9rem;
 }
+
 .community-copy > p:not(.eyebrow) {
   max-width: 400px;
-  color: #706972;
+  color: #261f31;
 }
+
+/* LIGHT COMMUNITY BUTTON COLOURS. */
 .button-light {
-  background: #fff;
+  background: #261f31;
   color: var(--plum);
   margin-top: 0.6rem;
 }
+
+/* SOCIAL PHOTO TILE LAYOUT. */
 .social-board {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
 }
+
 .social-tile {
   height: 190px;
   display: flex;
@@ -580,78 +705,137 @@ a:hover {
   justify-content: center;
   position: relative;
 }
+
 .social-tile > span {
   font: 3.3rem var(--serif);
   line-height: 1;
 }
+
 .social-tile small {
   position: absolute;
   bottom: 13px;
   font-size: 0.52rem;
   letter-spacing: 0.15em;
 }
+
+.social-tile {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+}
+
+/* SOCIAL TILE PHOTOS: image fills each tile. */
+.social-tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* SOCIAL TILE PHOTO LABEL: text and dark gradient behind the label. */
+.social-tile small {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 12px;
+  color: rgb(255, 253, 253);
+  background: linear-gradient(transparent, rgb(0 0 0 / 65%));
+}
+
+/* SOCIAL TILE FALLBACK COLOURS: each tile's background and icon/text colour. */
 .tile-pink {
   background: #f1d9dd;
   color: #9b6675;
 }
+
 .tile-book {
   background: #d9e0d1;
-  color: #47614d;
+  color: #687f6d;
 }
+
 .tile-book > span {
   font: 600 1.4rem/1.05 var(--serif);
   text-align: center;
 }
+
 .tile-green {
-  background: #d3ddd0;
-  color: #55745b;
+  background: #d5f8c8;
+  color: #caddce;
 }
+
 .tile-yellow {
   background: #f4e8c9;
-  color: #a07d43;
+  color: #898544;
 }
+
 .tile-yellow > span {
   font-size: 5.4rem;
 }
+
+/* FAQ SECTION WIDTH AND TOPIC DIVIDER COLOUR. */
 .faq {
-  max-width: 820px;
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
   padding-top: 2rem;
 }
+
+.faq details,
+.faq summary {
+  width: 100%;
+  max-width: none;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+
 .faq h2 {
   margin-bottom: 1.4rem;
 }
+
 .faq details {
   border-bottom: 1px solid var(--line);
   padding: 1rem 0;
 }
+
+/* FAQ QUESTION TEXT STYLE. */
 .faq summary {
   font: 500 1.05rem var(--serif);
   cursor: pointer;
 }
+
+/* FAQ ANSWER TEXT COLOUR. */
 .faq details p {
   color: #726a72;
   font-size: 0.88rem;
   max-width: 680px;
 }
+
+/* CONTACT SECTION COLOURS: section background, paragraph text, and small note. */
 .contact {
   text-align: center;
   padding: 5rem 1.2rem;
-  background: #eef0e8;
+  background: #b9b3c5;
 }
+
 .contact h2 {
   font-size: 3.5rem;
 }
+
 .contact > p:not(.eyebrow) {
-  color: #766e76;
+  color: #332c33;
 }
+
 .contact small {
   display: block;
   font-size: 0.67rem;
   color: #898088;
   margin-top: 0.8rem;
 }
+
+/* FOOTER COLOURS: background, footer text, logo, social labels, and divider. */
 .footer {
-  background: #514855;
+  background: #261f31;
   color: #fff;
   padding: 3.2rem max(2rem, calc((100% - 1080px) / 2)) 1.4rem;
   display: grid;
@@ -659,28 +843,34 @@ a:hover {
   gap: 2.5rem;
   align-items: start;
 }
+
 .footer-logo {
   align-items: flex-start;
 }
+
 .footer-logo > span {
-  color: white;
+  color: rgb(255, 255, 255);
   font-size: 1.85rem;
 }
+
 .footer-logo small {
   color: #ecc4cb;
 }
+
 .footer-social {
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
   font-size: 0.72rem;
 }
+
 .footer-social p {
   font-size: 0.55rem;
   letter-spacing: 0.15em;
   color: #ebc4c9;
   margin: 0 0 0.35rem;
 }
+
 .copyright {
   grid-column: 1/-1;
   border-top: 1px solid #ffffff33;
@@ -688,23 +878,30 @@ a:hover {
   color: #ddd4dc;
   font-size: 0.62rem;
 }
+
+/* REVIEW ARCHIVE LAYOUT. */
 .archive {
   min-height: 70vh;
   padding-top: 4rem;
 }
+
 .archive h1 {
   font: 500 clamp(3rem, 6vw, 5rem)/1 var(--serif);
   margin: 0;
 }
+
 .archive-intro {
   max-width: 620px;
   color: #706872;
 }
+
+/* REVIEW FILTER COLOURS: search box and dropdown backgrounds, borders, and text. */
 .review-filters {
   display: flex;
   gap: 0.8rem;
   margin: 2rem 0;
 }
+
 .review-filters input,
 .review-filters select {
   font: inherit;
@@ -714,28 +911,36 @@ a:hover {
   padding: 0.75rem 1rem;
   color: var(--ink);
 }
+
 .review-filters input {
   flex: 1;
 }
+
+/* REVIEW PAGE WIDTH AND SPACING. */
 .review-page {
   max-width: 850px;
   min-height: 70vh;
   margin: auto;
   padding: 3.5rem 2rem 6rem;
 }
+
 .review-page h1 {
   font: 500 clamp(2.8rem, 6vw, 4.8rem)/1.05 var(--serif);
   letter-spacing: -0.04em;
   margin: 0.5rem 0;
 }
+
+/* REVIEW ARTICLE MUTED TEXT COLOURS: author, summary, cover caption, and body text. */
 .review-author {
   font: italic 1.2rem var(--serif);
   color: #756d76;
 }
+
 .review-summary {
   font: 1.25rem/1.6 var(--serif);
   color: #766c76;
 }
+
 .review-cover {
   display: block;
   width: min(100%, 490px);
@@ -743,24 +948,30 @@ a:hover {
   object-fit: cover;
   margin: 2rem auto;
 }
+
 .review-body {
   max-width: 680px;
   margin: 2rem auto;
   font-size: 1.05rem;
   line-height: 1.9;
 }
+
 .review-body p {
   margin: 0 0 1.4rem;
 }
+
 .review-body strong {
   color: var(--plum);
 }
+
 .loading {
   color: #837a83;
 }
+
 .empty {
   padding: 2rem 0;
 }
+
 .visually-hidden {
   position: absolute;
   clip: rect(0 0 0 0);
@@ -770,20 +981,26 @@ a:hover {
   overflow: hidden;
   white-space: nowrap;
 }
+
+/* MOBILE LAYOUT: adjusts the header, hero, sections, reviews, and footer on small screens. */
 @media (max-width: 760px) {
   .site-header {
     padding: 1rem 1.1rem 0;
     grid-template-columns: 1fr auto 1fr;
   }
+
   .social-mini {
     display: none;
   }
+
   .logo > span {
     font-size: 1.7rem;
   }
+
   .header-cta {
     display: none;
   }
+
   .menu-toggle {
     display: block;
     border: 0;
@@ -792,6 +1009,7 @@ a:hover {
     font: inherit;
     justify-self: end;
   }
+
   .site-header nav {
     display: none;
     grid-column: 1/-1;
@@ -800,24 +1018,30 @@ a:hover {
     gap: 0.6rem 1.1rem;
     padding: 0.8rem 0;
   }
+
   .site-header nav.open {
     display: flex;
   }
+
   .hero {
     grid-template-columns: 1fr;
     padding: 0 1.2rem;
     gap: 0.6rem;
   }
+
   .hero-copy {
     padding: 2.6rem 0.5rem 0.7rem;
   }
+
   .hero h1 {
     font-size: 4rem;
   }
+
   .hero-art {
     height: 370px;
     justify-self: center;
   }
+
   .category-ribbon {
     justify-content: flex-start;
     overflow: auto;
@@ -825,93 +1049,121 @@ a:hover {
     gap: 1rem;
     font-size: 0.58rem;
   }
+
   .section {
     padding: 4rem 1.3rem;
   }
+
   .welcome-row {
     grid-template-columns: 1fr;
     gap: 2rem;
   }
+
   .portrait-frame {
     width: 210px;
   }
+
   .portrait-placeholder {
     height: 235px;
   }
+
   .welcome-row > div:last-child {
     grid-row: 1;
   }
+
   .welcome h2 {
     font-size: 3rem;
   }
+
   .section-head {
     align-items: start;
     gap: 1rem;
   }
+
   .section-head h2 {
     font-size: 2.6rem;
   }
+
   .section-head .text-link {
     font-size: 0.58rem;
     white-space: nowrap;
   }
+
   .review-grid {
     grid-template-columns: 1fr;
   }
+
   .cover-link {
     height: 330px;
   }
+
   .quote-band {
     margin: 0 1rem;
     padding: 4rem 1.4rem;
   }
+
   .quote-band blockquote {
     font-size: 1.65rem;
   }
+
   .community {
     grid-template-columns: 1fr;
     gap: 2rem;
   }
+
   .social-tile {
     height: 155px;
   }
+
   .faq {
     padding-top: 1.5rem;
   }
+
   .contact h2 {
     font-size: 3rem;
   }
+
   .footer {
     grid-template-columns: 1fr 1fr;
     padding: 2.8rem 1.4rem 1.3rem;
     gap: 1.7rem;
   }
+
   .footer-logo {
     grid-column: 1/-1;
     align-items: center;
   }
+
   .footer-social {
     align-items: center;
     text-align: center;
   }
+
   .copyright {
     text-align: center;
   }
+
   .review-filters {
     flex-direction: column;
   }
+
   .review-page {
     padding: 3rem 1.3rem;
   }
+
   .archive {
     padding-top: 3rem;
   }
 }
+
+/* ACCESSIBILITY: turns off smooth scrolling when a visitor requests reduced motion. */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 }
+
+/* ABOUT PHOTO COLOURS: image frame, outline, and shadow. */
 .about-photo {
   display: block;
   width: 100%;
@@ -921,8 +1173,678 @@ a:hover {
   outline: 1px solid var(--line);
   box-shadow: 0 7px 24px #51404b16;
 }
+
+/* ABOUT PHOTO SIZE ON SMALL SCREENS. */
 @media (max-width: 760px) {
   .about-photo {
     height: 235px;
+  }
+}
+
+/* BEYOND THE BOOKSHELF SECTION SPACING. */
+.extras-intro {
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+
+.extras-intro h2 {
+  font: 500 clamp(2rem, 4vw, 3rem)/1.1 var(--serif);
+  margin: 0.25rem 0 1.2rem;
+}
+
+.extras-links {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+/* RECIPE / PROJECT / VIDEO LINKS: card background, border, hover border, and text colours. */
+.extras-links a {
+  background: #fff;
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  display: grid;
+  gap: 0.35rem;
+}
+
+.extras-links a:hover {
+  border-color: var(--rose);
+}
+
+.extras-links b {
+  font: 500 1.35rem var(--serif);
+  color: var(--plum);
+}
+
+.extras-links span {
+  font-size: 0.78rem;
+  color: #2d032d;
+}
+
+/* FULL RECIPE / PROJECT / VIDEO PAGE CARD LAYOUT. */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.2rem;
+  margin-top: 2rem;
+}
+
+/* FEATURE CARD COLOURS: white card background and border. */
+.feature-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.feature-card > img {
+  display: block;
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+}
+
+.feature-copy {
+  padding: 1.25rem;
+}
+
+.feature-copy h2 {
+  font: 500 1.8rem/1.15 var(--serif);
+  margin: 0.2rem 0 0.7rem;
+}
+
+/* FEATURE PAGE DESCRIPTION TEXT COLOUR. */
+.feature-copy > p:not(.eyebrow) {
+  color: #716973;
+  font-size: 0.9rem;
+  white-space: pre-line;
+}
+
+.feature-copy h3 {
+  font: 600 1rem var(--serif);
+  margin: 1rem 0 0.2rem;
+}
+
+.feature-copy details {
+  margin-top: 1rem;
+  border-top: 1px solid var(--line);
+  padding-top: 0.7rem;
+}
+
+.feature-copy summary {
+  cursor: pointer;
+  color: var(--plum);
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* VIDEO PLAYER EMPTY-AREA BACKGROUND COLOUR. */
+.video-frame {
+  aspect-ratio: 16/9;
+  background: #fdfcfc;
+}
+
+.video-frame iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.video-grid {
+  grid-template-columns: 1fr;
+}
+
+.video-grid .feature-card {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+}
+
+.video-grid .feature-copy {
+  align-self: center;
+}
+
+/* RECIPE / PROJECT / VIDEO RESPONSIVE LAYOUT. */
+@media (max-width: 760px) {
+  .extras-links,
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .video-grid .feature-card {
+    grid-template-columns: 1fr;
+  }
+
+  .extras-intro {
+    padding-top: 1.5rem;
+  }
+}
+
+/* REVIEW DETAIL PAGE WIDTH. */
+.review-page {
+  max-width: 1040px;
+  padding-top: 2.5rem;
+}
+
+/* FULL REVIEW CARD COLOURS: article background and border. */
+.review-article {
+  background: #fffdfb;
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  border: 1px solid var(--line);
+}
+
+.review-back {
+  margin-bottom: 1.5rem;
+}
+
+/* REVIEW TITLE AREA: divider line and title layout. */
+.review-title-block {
+  text-align: center;
+  padding: 1rem 0 2rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.review-title-block .eyebrow {
+  margin-bottom: 0.8rem;
+}
+
+.review-title-block h1 {
+  max-width: 850px;
+  margin: 0.35rem auto 1rem;
+  font-size: clamp(2.3rem, 5.5vw, 4.1rem);
+  line-height: 1.08;
+}
+
+/* REVIEW BYLINE COLOUR. */
+.review-byline {
+  color: #756d76;
+  font: italic 1.05rem var(--serif);
+}
+
+/* REVIEW PAGE ACTION BUTTON COLOURS: normal, hover, and Amazon button. */
+.review-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.2rem;
+}
+
+.review-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--plum);
+  color: #fff;
+  padding: 0.7rem 1rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.review-action:hover {
+  background: var(--rose);
+  color: #fff;
+}
+
+/* AMAZON AFFILIATE BUTTON COLOUR. */
+.amazon-action {
+  background: #a77436;
+}
+
+.review-overview {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.72fr) minmax(0, 1.28fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: start;
+  padding: 2.5rem 0;
+}
+
+.review-cover-frame {
+  margin: 0;
+  text-align: center;
+}
+
+.review-cover-frame .review-cover {
+  width: min(100%, 340px);
+  max-height: 470px;
+  margin: 0 auto;
+  box-shadow: 0 9px 28px #352e3a20;
+}
+
+/* REVIEW BOOK COVER CAPTION COLOUR. */
+.review-cover-frame figcaption {
+  font: italic 0.82rem var(--serif);
+  color: #766d76;
+  margin-top: 0.8rem;
+}
+
+.review-facts {
+  display: grid;
+  gap: 1rem;
+}
+
+/* REVIEW FACT / QUICK THOUGHT / RATING PANELS: panel background and rose accent border. */
+.review-fact,
+.quick-thoughts,
+.rating-panel {
+  padding: 1.15rem 1.3rem;
+  background: #f8f3ef;
+  border-left: 3px solid var(--rose);
+}
+
+.review-facts h2 {
+  font: 600 0.66rem var(--sans);
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--plum);
+  margin: 0 0 0.5rem;
+}
+
+.review-facts p {
+  margin: 0.25rem 0;
+  color: #605863;
+}
+
+/* REVIEW METADATA COLOURS: metadata panel backgrounds and label text. */
+.review-metadata {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+  margin: 0;
+}
+
+.review-metadata > div {
+  padding: 0.85rem;
+  background: #f8f3ef;
+}
+
+.review-metadata dt {
+  font-size: 0.59rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sage);
+  font-weight: 700;
+}
+
+.review-metadata dd {
+  margin: 0.2rem 0 0;
+  font: 1rem var(--serif);
+}
+
+.quick-thoughts p {
+  font: 1rem/1.65 var(--serif);
+}
+
+.rating-panel .stars,
+.review-end-rating .stars {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+/* REVIEW DISCLOSURE TEXT COLOUR. */
+.review-disclosure {
+  font-size: 0.82rem;
+  color: #736a73;
+}
+
+/* AFFILIATE NOTICE COLOURS: notice background, border, and text. */
+.affiliate-disclosure {
+  padding: 0.8rem 1rem;
+  border: 1px solid #e5bf70;
+  background: #fff8e8;
+  color: #665b48;
+  font-size: 0.76rem;
+}
+
+/* TROPE GUIDE DIVIDER AND TAG COLOURS. */
+.trope-guide {
+  padding: 1.5rem 0;
+  border-block: 1px solid var(--line);
+}
+
+.trope-guide .eyebrow {
+  margin-bottom: 0.8rem;
+}
+
+.trope-guide ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.trope-guide li {
+  background: #f1e4e7;
+  color: #705769;
+  padding: 0.42rem 0.75rem;
+  font-size: 0.76rem;
+}
+
+/* REVIEW BODY TEXT COLOUR. */
+.review-prose {
+  max-width: 760px;
+  margin: 2.8rem auto;
+}
+
+.review-prose .eyebrow {
+  margin-bottom: 1rem;
+}
+
+.review-prose p:not(.eyebrow) {
+  font: 1.04rem/1.9 var(--serif);
+  color: #514a54;
+  white-space: normal;
+}
+
+/* BOOK DESCRIPTION PANEL BACKGROUND COLOUR. */
+.about-book {
+  padding: 1.5rem 1.8rem;
+  background: #fbf7f2;
+}
+
+.my-review {
+  padding-top: 0.3rem;
+}
+
+/* REVIEW ENDING DIVIDER AND STAR RATING. */
+.review-end-rating {
+  text-align: center;
+  border-top: 1px solid var(--line);
+  padding: 1.6rem 0;
+}
+
+.review-end-rating .eyebrow {
+  margin-bottom: 0.5rem;
+}
+
+.review-back-bottom {
+  margin-top: 1rem;
+}
+
+.review-page .loading {
+  min-height: 55vh;
+}
+
+.review-page .review-cover {
+  object-fit: contain;
+}
+
+/* REVIEW DETAIL PAGE MOBILE LAYOUT. */
+@media (max-width: 760px) {
+  .review-page {
+    padding: 2rem 0.8rem 3rem;
+  }
+
+  .review-article {
+    padding: 1.1rem;
+  }
+
+  .review-overview {
+    grid-template-columns: 1fr;
+    padding: 1.6rem 0;
+    gap: 1.4rem;
+  }
+
+  .review-cover-frame .review-cover {
+    max-width: 260px;
+    max-height: 390px;
+  }
+
+  .review-metadata {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .review-prose {
+    margin: 2rem auto;
+  }
+
+  .review-title-block h1 {
+    font-size: 2.35rem;
+  }
+}
+
+/* CONTACT FORM LAYOUT. */
+.contact-form {
+  max-width: 560px;
+  margin: 1.6rem auto 1rem;
+  text-align: left;
+  display: grid;
+  gap: 0.8rem;
+}
+
+.contact-form label {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* CONTACT FORM COLOURS: field backgrounds, borders, text, button, and status message. */
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  font: 1rem var(--sans);
+  padding: 0.75rem;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  border-radius: 2px;
+}
+
+.contact-form textarea {
+  resize: vertical;
+  line-height: 1.65;
+}
+
+.contact-form .button {
+  justify-self: center;
+  border: 0;
+  cursor: pointer;
+}
+
+.contact-form .button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.contact-form #contact-status {
+  min-height: 1.2rem;
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--plum);
+}
+
+/* Hidden spam-trap field; it has no visible colour. */
+.contact-trap {
+  position: absolute !important;
+  left: -10000px !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+}
+
+/* STAINED-GLASS WINDOW LAYOUT: size and shape of the drawn artwork. */
+.hero-art {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: auto;
+  overflow: visible;
+  background: none;
+}
+
+.stained-glass-art {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* STAINED-GLASS CAPTION: text spacing and position below the window. */
+.glass-caption {
+  margin: 0;
+  text-align: center;
+  letter-spacing: 0.16em;
+  font-size: 0.75rem;
+}
+
+.glass-caption {
+  margin: 0 0 1.5rem;
+}
+
+/* STAINED-GLASS SHARD COLOURS: each rule controls one glass shard. */
+.shard-one { fill: #33263C; }
+.shard-two { fill: #663584; }
+.shard-three { fill: #a08ead; }
+.shard-four { fill: #453052; }
+.shard-five { fill: #64467d; }
+.shard-six { fill: #A389C3; }
+
+/* STAINED-GLASS MOTIF COLOURS: moon, leaves, tulip petals, and book pages. */
+.moon-glass {
+  fill: #eae8e5;
+}
+
+.tulip-leaves {
+  fill: #204E26;
+}
+
+.tulip-petals {
+  fill: #d85b9b;
+}
+
+.book-pages {
+  fill: #F0D2DE;
+}
+
+/* FEATURE PREVIEW GRID: videos, recipes, and projects on the home page. */
+.extras-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+/* FEATURE PREVIEW CARD COLOURS: border and background (overridden below if borderless). */
+.extra-card {
+  overflow: hidden;
+  border: 1px solid #eadbd3;
+  background: #fffaf6;
+}
+
+/* FEATURE PREVIEW IMAGE / VIDEO SIZE AND EMPTY BACKGROUND COLOUR. */
+.extra-preview {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: #eee4e0;
+}
+
+/* FEATURE PREVIEW TEXT SPACING. */
+.extra-card-info {
+  display: grid;
+  gap: 0.6rem;
+  padding: 1.2rem;
+}
+
+.extra-card-info b {
+  font-family: Georgia, serif;
+  font-size: 1.4rem;
+}
+
+.extra-card-info span {
+  line-height: 1.5;
+}
+
+.extra-card-info a {
+  margin-top: 0.4rem;
+}
+
+/* FEATURE PREVIEW GRID ON SMALL SCREENS. */
+@media (max-width: 700px) {
+  .extras-links {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* FINAL PREVIEW CARD OVERRIDE: removes the card box and keeps the background transparent. */
+.extra-card {
+  border: 0;
+  background: transparent;
+}
+
+/* FEATURE PREVIEW TEXT PADDING: spacing without a surrounding card box. */
+.extra-card-info {
+  padding: 1.2rem 0;
+}
+
+/* FEATURE “SEE ALL” LINKS: underline style, like “More book reviews”. */
+.extra-card-info .text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: fit-content;
+  margin-top: 0.4rem;
+  padding: 0 0 0.5rem;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  background: transparent;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+a.button.button-light {
+  background: #261f31;
+  color: #f3e4e6;
+}
+
+a.button.button-light:hover {
+  background: #a12c78;
+  color: #f4f2f6;
+}
+/* Shared layout for the privacy, review, collaboration, and terms pages */
+.policy-page {
+  max-width: 1080px;
+  min-height: 70vh;
+  padding-top: 4rem;
+  padding-bottom: 5rem;
+}
+
+.policy-page > h1 {
+  margin: 0;
+  color: var(--ink);
+  font: 500 clamp(2.8rem, 6vw, 4.8rem) / 1.05 var(--serif);
+  letter-spacing: -0.04em;
+}
+
+/* Keeps long policy text easy to read */
+.policy-copy {
+  max-width: 760px;
+  margin-top: 2rem;
+}
+
+.policy-copy h2 {
+  margin: 2rem 0 0.5rem;
+  color: var(--plum);
+  font: 500 1.5rem / 1.2 var(--serif);
+}
+
+.policy-copy p,
+.policy-copy li {
+  color: #514a54;
+  line-height: 1.8;
+}
+
+.policy-copy a {
+  color: var(--rose);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  .policy-page {
+    padding-top: 3rem;
+    padding-bottom: 3.5rem;
   }
 }

@@ -1,0 +1,11 @@
+{
+  "siteTitle": "Your Book Blog",
+  "tagline": "A BOOKISH LITTLE CORNER",
+  "email": "hello@example.com",
+  "socials": {
+    "instagram": "https://instagram.com/yourusername",
+    "pinterest": "https://pinterest.com/yourusername",
+    "goodreads": "https://goodreads.com/yourusername",
+    "tiktok": "https://tiktok.com/@yourusername"
+  }
+}
