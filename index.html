@@ -218,26 +218,25 @@
       </div>
 
       <div class="social-board">
-        <div class="social-tile">
+        <div class="social-tile" data-bookish-tile="nightstand">
           <img src="images/nightstand.jpg" alt="Books on my nightstand" />
           <small>ON THE NIGHTSTAND</small>
         </div>
 
-        <div class="social-tile">
+        <div class="social-tile" data-bookish-tile="current-read">
           <img src="images/current-read.jpg" alt="My current read" />
           <small>CURRENT MOOD</small>
         </div>
 
-        <div class="social-tile">
+        <div class="social-tile" data-bookish-tile="coffee">
           <img src="images/coffee.jpg" alt="Books and coffee" />
           <small>BOOKS &amp; COFFEE</small>
         </div>
 
-        <div class="social-tile">
+        <div class="social-tile" data-bookish-tile="quote">
           <img src="images/favourite-quote.jpg" alt="A favourite book quote" />
           <small>FAVOURITE QUOTES</small>
         </div>
-      </div>
       </div>
     </section>
 
@@ -246,7 +245,7 @@
       <h2 id="extras-heading">Beyond the bookshelf.</h2>
 
       <div class="extras-links">
-        <article class="extra-card">
+        <article class="extra-card" data-feature-card="video">
           <video class="extra-preview" controls preload="metadata" poster="images/latest-video.jpg">
             <source src="videos/latest-video.mp4" type="video/mp4" />
             Your browser does not support video playback.
@@ -261,7 +260,7 @@
           </div>
         </article>
 
-        <article class="extra-card">
+        <article class="extra-card" data-feature-card="recipe">
           <img class="extra-preview" src="images/featured-recipe.jpg" alt="A preview of my featured recipe" />
 
           <div class="extra-card-info">
@@ -273,7 +272,7 @@
           </div>
         </article>
 
-        <article class="extra-card">
+        <article class="extra-card" data-feature-card="project">
           <img class="extra-preview" src="images/current-project.jpg" alt="A preview of my current creative project" />
 
           <div class="extra-card-info">
@@ -284,7 +283,6 @@
             </a>
           </div>
         </article>
-      </div>
       </div>
     </section>
 
@@ -417,6 +415,7 @@
   <script src="site.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="contact-inbox.js"></script>
+  <script src="content-public.js"></script>
   <script src="extras.js"></script>
 </body>
 </html>
