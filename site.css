@@ -589,23 +589,6 @@ a:hover {
   text-transform: uppercase;
 }
 
-/* ALTERNATING REVIEW COVER COLOURS: these set fallback colours for review cards. */
-.review-card:nth-child(3n + 2) .cover-link {
-  background-color: #dce5df;
-}
-
-.review-card:nth-child(3n + 2) .cover-link:before {
-  --cover: #6c998a;
-}
-
-.review-card:nth-child(3n + 3) .cover-link {
-  background-color: #f1e1d6;
-}
-
-.review-card:nth-child(3n + 3) .cover-link:before {
-  --cover: #b87479;
-}
-
 /* REVIEW LABEL COLOUR: category/date text above the review title. */
 .review-meta {
   font-size: 0.62rem;
@@ -1847,12 +1830,6 @@ a.button.button-light:hover {
 a.social-tile { color: inherit; text-decoration: none; }
 
 /* EDITOR-CONTROLLED REVIEW COVER BACKGROUNDS AND COVER ART COLOURS. */
-.review-card:nth-child(3n + 1) .cover-link { background-color: var(--review-bg-1, #e8dfe7); }
-.review-card:nth-child(3n + 1) .cover-link:before { --cover: var(--review-cover-1, #9b788e); }
-.review-card:nth-child(3n + 2) .cover-link { background-color: var(--review-bg-2, #dce5df); }
-.review-card:nth-child(3n + 2) .cover-link:before { --cover: var(--review-cover-2, #6c998a); }
-.review-card:nth-child(3n + 3) .cover-link { background-color: var(--review-bg-3, #f1e1d6); }
-.review-card:nth-child(3n + 3) .cover-link:before { --cover: var(--review-cover-3, #b87479); }
 
 /* EDITOR-CONTROLLED SECTION GRADIENTS; both stops default to the current cream. */
 .extras-intro {
@@ -1876,4 +1853,24 @@ a.social-tile { color: inherit; text-decoration: none; }
 }
 .social-board .social-tile {
   background: linear-gradient(135deg, var(--tile-bg, #f1d9dd), var(--tile-accent, #d9e0d1));
+}
+
+/* SHOW PER-UPLOAD COLOURS AROUND UPLOADED MEDIA */
+.review-card .cover-link {
+  background-color: var(--review-card-bg, #e8dfe7);
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+.review-article .review-cover-frame { padding: 0.8rem; }
+.social-board .social-tile img {
+  width: calc(100% - 16px);
+  height: calc(100% - 16px);
+  margin: 8px;
+  object-fit: cover;
+}
+.social-board .social-tile .social-tile-video {
+  inset: 8px;
+  width: calc(100% - 16px);
+  height: calc(100% - 16px);
 }

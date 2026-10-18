@@ -99,8 +99,6 @@ async function renderBookishTiles() {
     const key = originalTile.dataset.bookishTile;
     const settings = tiles[key];
     if (!settings) return;
-    originalTile.style.setProperty("--tile-bg", extraColour(settings.backgroundColor, "#f1d9dd"));
-    originalTile.style.setProperty("--tile-accent", extraColour(settings.accentColor, "#d9e0d1"));
     let tile = originalTile;
     const linkUrl = safeExtraLink(settings.link || "");
     if (linkUrl && settings.mediaType !== "video" && tile.tagName !== "A") {
@@ -108,6 +106,8 @@ async function renderBookishTiles() {
       while (tile.firstChild) link.append(tile.firstChild);
       tile.replaceWith(link); tile = link;
     }
+    tile.style.setProperty("--tile-bg", extraColour(settings.backgroundColor, "#f1d9dd"));
+    tile.style.setProperty("--tile-accent", extraColour(settings.accentColor, "#d9e0d1"));
     const image = tile.querySelector("img");
     const caption = tile.querySelector("small");
     const embed = videoEmbed(settings.videoUrl || "");

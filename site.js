@@ -208,28 +208,7 @@ function renderReviewDetail(book, detail) {
     </article>`;
 }
 
-async function applyDesignColors() {
-  try {
-    const response = await fetch("site-settings.json", { cache: "no-store" });
-    if (!response.ok) return;
-    const colors = (await response.json()).designColors || {};
-    const variables = {
-      "--review-bg-1": colors.reviewBg1, "--review-cover-1": colors.reviewCover1,
-      "--review-bg-2": colors.reviewBg2, "--review-cover-2": colors.reviewCover2,
-      "--review-bg-3": colors.reviewBg3, "--review-cover-3": colors.reviewCover3,
-      "--bookshelf-gradient-start": colors.bookshelfStart,
-      "--bookshelf-gradient-end": colors.bookshelfEnd,
-      "--community-gradient-start": colors.communityStart,
-      "--community-gradient-end": colors.communityEnd,
-    };
-    for (const [name, value] of Object.entries(variables)) {
-      if (/^#[0-9a-f]{6}$/i.test(value || ""))
-        document.documentElement.style.setProperty(name, value);
-    }
-  } catch {}
-}
 document.addEventListener("DOMContentLoaded", async () => {
-  applyDesignColors();
   document
     .querySelectorAll("[data-year]")
     .forEach((element) => (element.textContent = new Date().getFullYear()));
