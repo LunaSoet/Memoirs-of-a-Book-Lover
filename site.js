@@ -51,9 +51,14 @@ function safeExternalUrl(value, allowedHost) {
 
 function coverPath(value) {
   const cover = String(value || "");
-  return cover.startsWith("data:image/") || /^[a-z0-9_./-]+$/i.test(cover)
-    ? cover
-    : "";
+  if (cover.startsWith("data:image/")) return cover;
+  if (/^[a-z0-9_./-]+$/i.test(cover)) return cover;
+  try {
+    const url = new URL(cover);
+    if (url.protocol === "https:" && url.hostname === "jorlgssaaqdfecbgqdrc.supabase.co")
+      return url.href;
+  } catch {}
+  return "";
 }
 
 function paragraphs(text) {
@@ -70,11 +75,15 @@ function paragraphs(text) {
     .join("");
 }
 
+function safeColour(value, fallback) {
+  return /^#[0-9a-f]{6}$/i.test(value || "") ? value : fallback;
+}
+
 function reviewCard(book) {
   const cover = coverPath(book.cover);
-  const coverStyle = cover
-    ? `style="background-image:url('${escapeHtml(cover)}')"`
-    : "";
+  const coverBg = safeColour(book.coverColor, "#e8dfe7");
+  const coverAccent = safeColour(book.coverAccentColor, "#9b788e");
+  const coverStyle = 'style="--review-card-bg:' + coverBg + ';--review-card-accent:' + coverAccent + (cover ? ';background-image:url(&quot;' + escapeHtml(cover) + '&quot;)' : '') + '"';
   const reviewUrl = `review.html?book=${encodeURIComponent(book.slug)}`;
   return `<article class="review-card">
     <a class="cover-link ${cover ? "has-cover" : ""}" ${coverStyle} href="${reviewUrl}" aria-label="Read review of ${escapeHtml(book.title)}">
@@ -88,10 +97,51 @@ function reviewCard(book) {
   </article>`;
 }
 
+let publicSupabasePromise;
+async function getPublicSupabase() {
+  if (!publicSupabasePromise) {
+    publicSupabasePromise = (async () => {
+      if (!window.supabase?.createClient) {
+        await new Promise((resolve, reject) => {
+          const script = document.createElement("script");
+          script.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
+          script.onload = resolve;
+          script.onerror = () => reject(new Error("Supabase library could not load"));
+          document.head.append(script);
+        });
+      }
+      const response = await fetch("backend-config.json", { cache: "no-store" });
+      if (!response.ok) throw new Error("Supabase settings could not load");
+      const config = await response.json();
+      return window.supabase.createClient(config.supabaseUrl, config.publishableKey);
+    })();
+  }
+  return publicSupabasePromise;
+}
 async function readBooks() {
-  const response = await fetch("posts.json");
-  if (!response.ok) throw Error("Unable to load reviews");
-  return (await response.json()).sort((a, b) => b.date.localeCompare(a.date));
+  try {
+    const supabase = await getPublicSupabase();
+    const { data, error } = await supabase
+      .from("book_reviews")
+      .select("*")
+      .in("status", ["published", "scheduled"])
+      .order("date", { ascending: false });
+    if (error) throw error;
+    return data.map((row) => ({
+      slug: row.slug, title: row.title, author: row.author, genre: row.genre,
+      date: row.date, rating: row.rating, summary: row.summary, cover: row.cover,
+      body: row.body, publicationDate: row.publication_date,
+      publisher: row.publisher, contentWarnings: row.content_warnings,
+      disclosure: row.disclosure, tropes: row.tropes,
+      bookDescription: row.book_description, amazonUrl: row.amazon_url,
+      amazonAffiliate: row.amazon_affiliate, goodreadsUrl: row.goodreads_url,
+      coverColor: row.cover_color, coverAccentColor: row.cover_accent_color,
+    }));
+  } catch (databaseError) {
+    const response = await fetch("posts.json", { cache: "no-store" });
+    if (!response.ok) throw databaseError;
+    return (await response.json()).sort((a, b) => b.date.localeCompare(a.date));
+  }
 }
 
 function detailLink(label, href, className = "review-action") {
@@ -123,6 +173,8 @@ function renderReviewDetail(book, detail) {
     description.content =
       book.summary || `A book review of ${book.title} by ${book.author}.`;
 
+  detail.style.setProperty("--review-card-bg", safeColour(book.coverColor, "#e8dfe7"));
+  detail.style.setProperty("--review-card-accent", safeColour(book.coverAccentColor, "#9b788e"));
   detail.innerHTML = `
     <a class="text-link review-back" href="reviews.html">← All reviews</a>
     <article class="review-article">
@@ -156,7 +208,28 @@ function renderReviewDetail(book, detail) {
     </article>`;
 }
 
+async function applyDesignColors() {
+  try {
+    const response = await fetch("site-settings.json", { cache: "no-store" });
+    if (!response.ok) return;
+    const colors = (await response.json()).designColors || {};
+    const variables = {
+      "--review-bg-1": colors.reviewBg1, "--review-cover-1": colors.reviewCover1,
+      "--review-bg-2": colors.reviewBg2, "--review-cover-2": colors.reviewCover2,
+      "--review-bg-3": colors.reviewBg3, "--review-cover-3": colors.reviewCover3,
+      "--bookshelf-gradient-start": colors.bookshelfStart,
+      "--bookshelf-gradient-end": colors.bookshelfEnd,
+      "--community-gradient-start": colors.communityStart,
+      "--community-gradient-end": colors.communityEnd,
+    };
+    for (const [name, value] of Object.entries(variables)) {
+      if (/^#[0-9a-f]{6}$/i.test(value || ""))
+        document.documentElement.style.setProperty(name, value);
+    }
+  } catch {}
+}
 document.addEventListener("DOMContentLoaded", async () => {
+  applyDesignColors();
   document
     .querySelectorAll("[data-year]")
     .forEach((element) => (element.textContent = new Date().getFullYear()));

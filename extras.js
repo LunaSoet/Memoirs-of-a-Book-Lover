@@ -1,5 +1,14 @@
 const extraEscape = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
 
+function extraColour(value, fallback) {
+  return /^#[0-9a-f]{6}$/i.test(value || "") ? value : fallback;
+}
+
+function setContentColours(element, item) {
+  element.style.setProperty("--content-bg", extraColour(item.backgroundColor, "#f1d9dd"));
+  element.style.setProperty("--content-accent", extraColour(item.accentColor, "#d9e0d1"));
+}
+
 function videoEmbed(value) {
   try {
     const url = new URL(value);
@@ -55,6 +64,7 @@ async function renderFeature(file, target, kind) {
       const link = safeExtraLink(item.url || "");
       return `<article class="feature-card">${image}<div class="feature-copy"><p class="eyebrow">${extraEscape(kind)}</p><h2>${title}</h2><p>${description}</p>${content}${link ? `<a class="text-link" href="${extraEscape(link)}" target="_blank" rel="noopener noreferrer">Learn more ↗</a>` : ""}</div></article>`;
     }).join("");
+    box.querySelectorAll(".feature-card").forEach((card, index) => setContentColours(card, entries[index]));
   } catch {
     box.innerHTML = '<p class="empty">This section could not load. Please try again later.</p>';
   }
@@ -66,6 +76,7 @@ async function renderHomeFeatures() {
     if (!card || !window.readBlogContent) continue;
     const item = (await window.readBlogContent(type))[0];
     if (!item) continue;
+    setContentColours(card, item);
     const heading = card.querySelector(".extra-card-info b");
     const text = card.querySelector(".extra-card-info span");
     if (heading && item.title) heading.textContent = item.title;
@@ -88,6 +99,8 @@ async function renderBookishTiles() {
     const key = originalTile.dataset.bookishTile;
     const settings = tiles[key];
     if (!settings) return;
+    originalTile.style.setProperty("--tile-bg", extraColour(settings.backgroundColor, "#f1d9dd"));
+    originalTile.style.setProperty("--tile-accent", extraColour(settings.accentColor, "#d9e0d1"));
     let tile = originalTile;
     const linkUrl = safeExtraLink(settings.link || "");
     if (linkUrl && settings.mediaType !== "video" && tile.tagName !== "A") {
