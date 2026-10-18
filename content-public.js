@@ -52,7 +52,10 @@
         .in("status", ["published", "scheduled"]);
       if (error) throw error;
       const savedTiles = Object.fromEntries(
-        (data || []).map((row) => [row.slug, row.content || {}]),
+        (data || []).map((row) => [
+          row.slug,
+          { ...(legacyTiles[row.slug] || {}), ...(row.content || {}) },
+        ]),
       );
       return { ...legacyTiles, ...savedTiles };
     } catch {
