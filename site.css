@@ -1896,7 +1896,7 @@ a.social-tile { color: inherit; text-decoration: none; }
 .tile-view-button:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
 .tile-viewer { width: min(86vw, 720px); max-width: none; max-height: 84vh; padding: 0; overflow: visible; border: 0; background: transparent; }
 .tile-viewer::backdrop { background: rgb(28 20 31 / 82%); backdrop-filter: blur(3px); }
-.tile-viewer-card { position: relative; max-height: 84vh; padding: clamp(0.75rem, 2vw, 1.25rem); border: 1px solid #eadbd4; background: #fffaf5; box-shadow: 0 24px 80px rgb(0 0 0 / 28%); }
+.tile-viewer-card { position: relative; max-height: 84vh; padding: 0.75rem; border: 1px solid #eadbd4; background: #fffaf5; box-shadow: 0 24px 80px rgb(0 0 0 / 28%); }
 .tile-viewer-close {
   position: absolute;
   z-index: 2;
@@ -1914,17 +1914,19 @@ a.social-tile { color: inherit; text-decoration: none; }
   cursor: pointer;
 }
 .tile-viewer-content { display: grid; justify-items: center; gap: 0.85rem; }
-.tile-viewer-media { display: grid; width: min(70vw, 560px); height: min(64vh, 560px); place-items: center; overflow: hidden; background: #f1d9dd; }
-.tile-viewer-media img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+.tile-viewer-media { position: relative; display: grid; width: min(70vw, 520px); aspect-ratio: 1 / 1; place-items: center; overflow: hidden; background: var(--tile-bg, #f1d9dd); }
+.tile-viewer-media::after { position: absolute; inset: 58% 0 0; background: linear-gradient(transparent, rgb(20 16 26 / 82%)); content: ""; pointer-events: none; }
+.tile-viewer-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .tile-viewer-video { width: min(76vw, 680px); height: auto; aspect-ratio: 16 / 9; background: #17131a; }
 .tile-viewer-video iframe { display: block; width: 100%; height: 100%; border: 0; }
 .tile-viewer-placeholder { position: relative; }
 .tile-viewer-placeholder .tile-view-button { display: none; }
-.tile-viewer-caption { margin: 0; color: #302536; font-family: var(--serif); font-size: clamp(1.1rem, 2.5vw, 1.6rem); text-align: center; }
+.tile-viewer-caption { position: absolute; z-index: 1; right: 0.9rem; bottom: 0.75rem; left: 0.9rem; margin: 0; color: #fff; font-family: var(--sans); font-size: clamp(0.95rem, 2vw, 1.2rem); font-weight: 700; text-align: left; text-shadow: 0 1px 3px rgb(0 0 0 / 65%); }
 .tile-viewer-link { color: #684c6e; font-weight: 700; }
 @media (max-width: 520px) {
-  .tile-viewer-card { padding: 0.75rem; }
+  .tile-viewer { width: min(88vw, 480px); }
+  .tile-viewer-card { padding: 0.5rem; }
   .tile-viewer-close { top: 0.25rem; right: 0.25rem; }
-  .tile-viewer-media { width: min(82vw, 480px); height: min(58vh, 480px); }
+  .tile-viewer-media { width: 100%; }
   .tile-viewer-video { width: min(82vw, 560px); }
 }

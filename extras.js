@@ -140,14 +140,16 @@ function openTileViewer(tile, settings, linkUrl) {
     clone.removeAttribute("rel");
     media.append(clone);
   }
-  content.append(media);
+  media.style.setProperty("--tile-bg", extraColour(settings.backgroundColor, "#f1d9dd"));
+  media.style.setProperty("--tile-accent", extraColour(settings.accentColor, "#d9e0d1"));
   const captionText = settings.caption || tile.querySelector("small")?.textContent || "";
   if (captionText) {
     const caption = document.createElement("p");
     caption.className = "tile-viewer-caption";
     caption.textContent = captionText;
-    content.append(caption);
+    media.append(caption);
   }
+  content.append(media);
   if (linkUrl) {
     const link = document.createElement("a");
     link.className = "tile-viewer-link";
