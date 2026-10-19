@@ -1880,3 +1880,73 @@ a.social-tile { color: inherit; text-decoration: none; }
   width: calc(100% - 16px);
   height: calc(100% - 16px);
 }
+
+/* Expand bookish photo tiles in an accessible, full-size viewer. */
+.social-tile.is-expandable-tile { cursor: zoom-in; }
+.tile-view-button {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+.tile-view-button:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
+.tile-viewer {
+  width: min(92vw, 900px);
+  max-width: none;
+  max-height: 92vh;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+}
+.tile-viewer::backdrop { background: rgb(28 20 31 / 82%); backdrop-filter: blur(3px); }
+.tile-viewer-card {
+  position: relative;
+  max-height: 92vh;
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid #eadbd4;
+  background: #fffaf5;
+  box-shadow: 0 24px 80px rgb(0 0 0 / 28%);
+}
+.tile-viewer-close {
+  position: absolute;
+  z-index: 2;
+  top: 0.5rem;
+  right: 0.5rem;
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: #302536;
+  color: #fff;
+  font-size: 1.7rem;
+  cursor: pointer;
+}
+.tile-viewer-content { display: grid; justify-items: center; gap: 0.85rem; }
+.tile-viewer-media {
+  display: grid;
+  width: min(78vw, 700px);
+  aspect-ratio: 1 / 1;
+  place-items: center;
+  overflow: hidden;
+  background: #f1d9dd;
+}
+.tile-viewer-media img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.tile-viewer-video { width: min(82vw, 920px); aspect-ratio: 16 / 9; background: #17131a; }
+.tile-viewer-video iframe { display: block; width: 100%; height: 100%; border: 0; }
+.tile-viewer-placeholder { position: relative; }
+.tile-viewer-placeholder .tile-view-button { display: none; }
+.tile-viewer-caption { margin: 0; color: #302536; font-family: var(--serif); font-size: clamp(1.1rem, 2.5vw, 1.6rem); text-align: center; }
+.tile-viewer-link { color: #684c6e; font-weight: 700; }
+@media (max-width: 520px) {
+  .tile-viewer-card { padding: 0.75rem; }
+  .tile-viewer-close { top: 0.25rem; right: 0.25rem; }
+  .tile-viewer-media { width: min(86vw, 700px); }
+  .tile-viewer-video { width: min(86vw, 920px); }
+}

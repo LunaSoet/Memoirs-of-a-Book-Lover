@@ -93,34 +93,110 @@ async function renderHomeFeatures() {
   }
 }
 
+function getTileViewer() {
+  let dialog = document.querySelector("#tile-viewer");
+  if (dialog) return dialog;
+  dialog = document.createElement("dialog");
+  dialog.id = "tile-viewer";
+  dialog.className = "tile-viewer";
+  dialog.setAttribute("aria-label", "Expanded bookish tile");
+  dialog.innerHTML = '<div class="tile-viewer-card"><button class="tile-viewer-close" type="button" aria-label="Close enlarged tile">×</button><div class="tile-viewer-content"></div></div>';
+  document.body.append(dialog);
+  dialog.querySelector(".tile-viewer-close").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+  return dialog;
+}
+
+function openTileViewer(tile, settings, linkUrl) {
+  const dialog = getTileViewer();
+  const content = dialog.querySelector(".tile-viewer-content");
+  content.replaceChildren();
+  const media = document.createElement("div");
+  const embed = videoEmbed(settings.videoUrl || "");
+  const imageUrl = settings.mediaType === "video" ? "" : safeMedia(settings.image || "");
+  if (settings.mediaType === "video" && embed) {
+    media.className = "tile-viewer-media tile-viewer-video";
+    const frame = document.createElement("iframe");
+    frame.src = embed;
+    frame.title = settings.caption || "Bookish video";
+    frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+    frame.referrerPolicy = "strict-origin-when-cross-origin";
+    frame.allowFullscreen = true;
+    media.append(frame);
+  } else if (imageUrl) {
+    media.className = "tile-viewer-media";
+    const image = document.createElement("img");
+    image.src = imageUrl;
+    image.alt = settings.alt || settings.caption || "Expanded bookish photo";
+    media.append(image);
+  } else {
+    media.className = "tile-viewer-media tile-viewer-placeholder";
+    const clone = tile.cloneNode(true);
+    clone.querySelector(".tile-view-button")?.remove();
+    clone.removeAttribute("href");
+    clone.removeAttribute("target");
+    clone.removeAttribute("rel");
+    media.append(clone);
+  }
+  content.append(media);
+  const captionText = settings.caption || tile.querySelector("small")?.textContent || "";
+  if (captionText) {
+    const caption = document.createElement("p");
+    caption.className = "tile-viewer-caption";
+    caption.textContent = captionText;
+    content.append(caption);
+  }
+  if (linkUrl) {
+    const link = document.createElement("a");
+    link.className = "tile-viewer-link";
+    link.href = linkUrl;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = "Open related link ↗";
+    content.append(link);
+  }
+  dialog.showModal();
+}
+
 async function renderBookishTiles() {
   const tiles = window.readBlogTiles ? await window.readBlogTiles() : {};
-  document.querySelectorAll("[data-bookish-tile]").forEach((originalTile) => {
-    const key = originalTile.dataset.bookishTile;
+  document.querySelectorAll("[data-bookish-tile]").forEach((tile) => {
+    const key = tile.dataset.bookishTile;
     const settings = tiles[key];
     if (!settings) return;
-    let tile = originalTile;
     const linkUrl = safeExtraLink(settings.link || "");
-    if (linkUrl && settings.mediaType !== "video" && tile.tagName !== "A") {
-      const link = document.createElement("a"); link.className = tile.className; link.dataset.bookishTile = key; link.href = linkUrl; link.target = "_blank"; link.rel = "noopener noreferrer";
-      while (tile.firstChild) link.append(tile.firstChild);
-      tile.replaceWith(link); tile = link;
-    }
     tile.style.setProperty("--tile-bg", extraColour(settings.backgroundColor, "#f1d9dd"));
     tile.style.setProperty("--tile-accent", extraColour(settings.accentColor, "#d9e0d1"));
     const image = tile.querySelector("img");
     const caption = tile.querySelector("small");
     const embed = videoEmbed(settings.videoUrl || "");
     if (settings.mediaType === "video" && embed && image) {
-      const frame = document.createElement("iframe"); frame.src = embed; frame.title = settings.caption || "Bookish video"; frame.loading = "lazy"; frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"; frame.referrerPolicy = "strict-origin-when-cross-origin"; frame.allowFullscreen = true; frame.className = "social-tile-video"; image.replaceWith(frame);
+      const frame = document.createElement("iframe");
+      frame.src = embed;
+      frame.title = settings.caption || "Bookish video";
+      frame.loading = "lazy";
+      frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      frame.referrerPolicy = "strict-origin-when-cross-origin";
+      frame.allowFullscreen = true;
+      frame.className = "social-tile-video";
+      image.replaceWith(frame);
     } else if (image && settings.image) {
       image.src = safeMedia(settings.image);
       if (settings.caption || settings.alt) image.alt = settings.alt || settings.caption;
     }
     if (caption && settings.caption) caption.textContent = settings.caption;
+    tile.classList.add("is-expandable-tile");
+    const viewerButton = document.createElement("button");
+    viewerButton.type = "button";
+    viewerButton.className = "tile-view-button";
+    viewerButton.setAttribute("aria-label", `View ${settings.caption || "bookish tile"} larger`);
+    viewerButton.title = "View larger";
+    viewerButton.addEventListener("click", () => openTileViewer(tile, settings, linkUrl));
+    tile.append(viewerButton);
   });
 }
-
 document.addEventListener("DOMContentLoaded", () => {
   renderBookishTiles();
   renderFeature("recipes.json", "#recipe-list", "recipes");
@@ -128,3 +204,4 @@ document.addEventListener("DOMContentLoaded", () => {
   renderFeature("projects.json", "#project-list", "projects");
   renderHomeFeatures();
 });
+
