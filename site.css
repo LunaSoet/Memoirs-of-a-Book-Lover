@@ -1896,7 +1896,7 @@ a.social-tile { color: inherit; text-decoration: none; }
 .tile-view-button:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
 .tile-viewer { width: min(86vw, 720px); max-width: none; max-height: 84vh; padding: 0; overflow: visible; border: 0; background: transparent; }
 .tile-viewer::backdrop { background: rgb(28 20 31 / 82%); backdrop-filter: blur(3px); }
-.tile-viewer-card { position: relative; max-height: 84vh; padding: 0.75rem; border: 1px solid #eadbd4; background: #fffaf5; box-shadow: 0 24px 80px rgb(0 0 0 / 28%); }
+.tile-viewer-card { position: relative; max-height: 84vh; padding: 0; border: 0; background: transparent; box-shadow: none; }
 .tile-viewer-close {
   position: absolute;
   z-index: 2;
@@ -1914,19 +1914,84 @@ a.social-tile { color: inherit; text-decoration: none; }
   cursor: pointer;
 }
 .tile-viewer-content { display: grid; justify-items: center; gap: 0.85rem; }
-.tile-viewer-media { position: relative; display: grid; width: min(70vw, 520px); aspect-ratio: 1 / 1; place-items: center; overflow: hidden; background: var(--tile-bg, #f1d9dd); }
-.tile-viewer-media::after { position: absolute; inset: 58% 0 0; background: linear-gradient(transparent, rgb(20 16 26 / 82%)); content: ""; pointer-events: none; }
-.tile-viewer-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.tile-viewer-media { position: relative; display: grid; width: min(74vw, 390px); aspect-ratio: 1 / 1; place-items: center; overflow: hidden; background: linear-gradient(135deg, var(--tile-bg, #f1d9dd), var(--tile-accent, #d9e0d1)); }
+.tile-viewer-media::after { position: absolute; inset: auto 0 0; height: 30%; background: linear-gradient(transparent, rgb(20 16 26 / 76%)); content: ""; pointer-events: none; }
+.tile-viewer-media img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .tile-viewer-video { width: min(76vw, 680px); height: auto; aspect-ratio: 16 / 9; background: #17131a; }
 .tile-viewer-video iframe { display: block; width: 100%; height: 100%; border: 0; }
 .tile-viewer-placeholder { position: relative; }
 .tile-viewer-placeholder .tile-view-button { display: none; }
-.tile-viewer-caption { position: absolute; z-index: 1; right: 0.9rem; bottom: 0.75rem; left: 0.9rem; margin: 0; color: #fff; font-family: var(--sans); font-size: clamp(0.95rem, 2vw, 1.2rem); font-weight: 700; text-align: left; text-shadow: 0 1px 3px rgb(0 0 0 / 65%); }
+.tile-viewer-caption { position: absolute; z-index: 1; right: 0.75rem; bottom: 0.65rem; left: 0.75rem; margin: 0; color: #fff; font-family: var(--sans); font-size: clamp(0.95rem, 2vw, 1.1rem); font-weight: 700; text-align: center; text-shadow: 0 1px 4px rgb(0 0 0 / 70%); }
 .tile-viewer-link { color: #684c6e; font-weight: 700; }
 @media (max-width: 520px) {
-  .tile-viewer { width: min(88vw, 480px); }
-  .tile-viewer-card { padding: 0.5rem; }
-  .tile-viewer-close { top: 0.25rem; right: 0.25rem; }
-  .tile-viewer-media { width: 100%; }
-  .tile-viewer-video { width: min(82vw, 560px); }
+  .tile-viewer { width: min(86vw, 360px); }
+  .tile-viewer-card { padding: 0; }
+  .tile-viewer-close { top: -0.6rem; right: -0.6rem; width: 2.4rem; height: 2.4rem; }
+  .tile-viewer-media { width: min(86vw, 360px); }
+  .tile-viewer-video { width: min(86vw, 560px); }
+}
+
+/* RESPONSIVE FINISHING RULES: preserve the existing design while fitting every screen. */
+img, video, iframe, svg { max-width: 100%; }
+main, section, article, header, footer, nav, figure, form { min-width: 0; }
+p, li, dd, a, button { overflow-wrap: anywhere; }
+button, input, select, textarea { font: inherit; }
+img { height: auto; }
+
+@media (max-width: 980px) {
+  .site-header { padding-inline: 1.25rem; }
+  .site-header nav { gap: clamp(0.65rem, 1.8vw, 1.4rem); letter-spacing: 0.07em; }
+  .hero { gap: 1rem; padding-inline: 1.25rem; }
+  .hero-copy { padding-left: clamp(0rem, 2.5vw, 2rem); }
+  .hero h1 { white-space: normal; font-size: clamp(2.8rem, 6.2vw, 4.4rem); }
+  .section { padding-inline: clamp(1.1rem, 4vw, 2.5rem); }
+  .review-grid { gap: clamp(0.75rem, 2vw, 1.5rem); }
+  .community { gap: clamp(1rem, 3vw, 2.5rem); }
+}
+
+/* Tablet navigation: keep links available without squeezing the header. */
+@media (max-width: 880px) {
+  .site-header { grid-template-columns: 1fr auto; }
+  .social-mini { display: none; }
+  .site-header .logo { grid-column: 1; justify-self: start; }
+  .site-header .menu-toggle { display: block; grid-column: 2; justify-self: end; min-width: 44px; min-height: 44px; }
+  .site-header nav { display: none; grid-column: 1 / -1; margin-top: 0.8rem; flex-wrap: wrap; justify-content: center; gap: 0.4rem 1.1rem; padding: 0.8rem 0; }
+  .site-header nav.open { display: flex; }
+}
+
+@media (max-width: 560px) {
+  body { font-size: 15px; }
+  .topline { padding: 0.55rem 0.75rem; font-size: 0.6rem; line-height: 1.5; }
+  .topline a { margin-left: 0.35rem; }
+  .site-header { padding: 0.75rem 0.9rem 0; }
+  .logo > span { font-size: clamp(1.35rem, 7vw, 1.7rem); }
+  .logo small { font-size: 0.48rem; letter-spacing: 0.14em; }
+  .site-header nav { gap: 0.4rem 0.85rem; font-size: 0.67rem; }
+  .hero { margin-top: 0.5rem; padding-inline: 1rem; }
+  .hero-copy { padding: 1.8rem 0 0.5rem; }
+  .hero h1 { font-size: clamp(2.45rem, 12vw, 3.5rem); line-height: 1.02; }
+  .hero-art { width: min(100%, 390px); height: auto; }
+  .section { padding: 3rem 1rem; }
+  .section-head { flex-wrap: wrap; }
+  .section-head h2, .welcome h2, .contact h2 { font-size: clamp(2rem, 10vw, 2.8rem); }
+  .section-head .text-link { white-space: normal; }
+  .review-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cover-link { height: auto; aspect-ratio: 0.72; }
+  .review-card h3 { font-size: 1rem; }
+  .review-card p { font-size: 0.78rem; }
+  .community { padding: 2.2rem 1rem; }
+  .social-board { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem; }
+  .social-tile { height: auto; aspect-ratio: 1 / 1; }
+  .footer { grid-template-columns: 1fr; text-align: center; }
+  .footer > * { grid-column: 1; }
+  .footer-links, .footer-social { align-items: center; text-align: center; }
+  .review-article { padding: 0.85rem; }
+  .review-metadata { grid-template-columns: 1fr; }
+  .review-actions > * { flex: 1 1 100%; }
+  .feature-copy { padding: 1rem; }
+  .feature-copy h2 { font-size: 1.5rem; }
+  .policy-page { padding: 2.4rem 1rem 3rem; }
+  .tile-viewer { width: min(90vw, 460px); }
+  .tile-viewer-media { width: min(86vw, 360px); }
+  .tile-viewer-close { width: 2.5rem; height: 2.5rem; }
 }
