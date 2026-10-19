@@ -1,11 +1,49 @@
 {
-  "siteTitle": "Your Book Blog",
-  "tagline": "A BOOKISH LITTLE CORNER",
-  "email": "hello@example.com",
+  "siteTitle": "Memoirs of a Book Lover",
+  "tagline": "A LITTLE BOOKISH CORNER",
+  "email": "memoirsofabooklover@gmail.com",
   "socials": {
-    "instagram": "https://instagram.com/yourusername",
+    "instagram": "https://instagram.com/memoirs_of_a_book_lover",
     "pinterest": "https://pinterest.com/yourusername",
-    "goodreads": "https://goodreads.com/yourusername",
-    "tiktok": "https://tiktok.com/@yourusername"
+    "goodreads": "https://goodreads.com/memoirsofabooklover",
+    "tiktok": "https://tiktok.com/@memoirsofabooklover"
+  },
+  "socialTiles": {
+    "nightstand": {
+      "mediaType": "image",
+      "image": "",
+      "videoUrl": "",
+      "caption": "",
+      "link": "",
+      "backgroundColor": "#f1d9dd",
+      "accentColor": "#d9e0d1"
+    },
+    "currentRead": {
+      "mediaType": "image",
+      "image": "",
+      "videoUrl": "",
+      "caption": "",
+      "link": "",
+      "backgroundColor": "#f1d9dd",
+      "accentColor": "#d9e0d1"
+    },
+    "coffee": {
+      "mediaType": "image",
+      "image": "",
+      "videoUrl": "",
+      "caption": "",
+      "link": "",
+      "backgroundColor": "#f1d9dd",
+      "accentColor": "#d9e0d1"
+    },
+    "quote": {
+      "mediaType": "image",
+      "image": "",
+      "videoUrl": "",
+      "caption": "Favourite Quote",
+      "link": "",
+      "backgroundColor": "#4069ba",
+      "accentColor": "#244094"
+    }
   }
 }
