@@ -1,0 +1,15 @@
+/* Collaboration enquiry form section */
+.collaboration-contact {
+  margin-top: 3rem;
+  padding: 3rem 1.5rem;
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+
+.collaboration-contact h2 {
+  font-size: clamp(2.3rem, 5vw, 3.5rem);
+}
+
+.collaboration-contact .contact-form {
+  max-width: 620px;
+}
