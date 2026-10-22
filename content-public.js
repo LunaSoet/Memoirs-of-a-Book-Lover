@@ -41,6 +41,23 @@
     return readLegacyContent(type);
   };
 
+  window.readBlogQuote = async () => {
+    try {
+      const client = await getPublicSupabase();
+      const { data, error } = await client
+        .from("site_content")
+        .select("content")
+        .eq("content_type", "tile")
+        .eq("slug", "homepage-quote")
+        .in("status", ["published", "scheduled"])
+        .maybeSingle();
+      if (error) throw error;
+      return data?.content || null;
+    } catch {
+      return null;
+    }
+  };
+
   window.readBlogTiles = async () => {
     const legacyTiles = await readLegacyTiles();
     try {
@@ -49,6 +66,7 @@
         .from("site_content")
         .select("slug,content,status,publish_at")
         .eq("content_type", "tile")
+        .neq("slug", "homepage-quote")
         .in("status", ["published", "scheduled"]);
       if (error) throw error;
       const savedTiles = Object.fromEntries(

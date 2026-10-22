@@ -199,7 +199,20 @@ async function renderBookishTiles() {
     tile.append(viewerButton);
   });
 }
+async function renderHomepageQuote() {
+  const band = document.querySelector(".quote-band");
+  if (!band || !window.readBlogQuote) return;
+  try {
+    const quote = await window.readBlogQuote();
+    if (!quote?.text) return;
+    const text = band.querySelector("blockquote");
+    const author = band.querySelector("p");
+    if (text) text.textContent = quote.text;
+    if (author) author.textContent = quote.author ? `— ${quote.author}` : "";
+  } catch {}
+}
 document.addEventListener("DOMContentLoaded", () => {
+  renderHomepageQuote();
   renderBookishTiles();
   renderFeature("recipes.json", "#recipe-list", "recipes");
   renderFeature("video.json", "#video-list", "videos");
