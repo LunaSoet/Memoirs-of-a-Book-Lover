@@ -136,6 +136,7 @@ async function readBooks() {
       bookDescription: row.book_description, amazonUrl: row.amazon_url,
       amazonAffiliate: row.amazon_affiliate, goodreadsUrl: row.goodreads_url,
       coverColor: row.cover_color, coverAccentColor: row.cover_accent_color,
+      captionColor: row.caption_color, captionBackgroundColor: row.caption_background_color,
     }));
   } catch (databaseError) {
     const response = await fetch("posts.json", { cache: "no-store" });
@@ -175,13 +176,14 @@ function renderReviewDetail(book, detail) {
 
   detail.style.setProperty("--review-card-bg", safeColour(book.coverColor, "#e8dfe7"));
   detail.style.setProperty("--review-card-accent", safeColour(book.coverAccentColor, "#9b788e"));
+  detail.style.setProperty("--review-caption-color", safeColour(book.captionColor, "#ffffff"));
+  detail.style.setProperty("--review-caption-bg", safeColour(book.captionBackgroundColor, "#352e3a"));
   detail.innerHTML = `
     <a class="text-link review-back" href="reviews.html">← All reviews</a>
     <article class="review-article">
       <header class="review-title-block">
         <p class="eyebrow">${escapeHtml(book.genre || "BOOK REVIEW")} · ${dateText(book.date)}</p>
         <h1>Book Review: ${escapeHtml(book.title)} by ${escapeHtml(book.author)}</h1>
-        <p class="review-byline">A review from Your Book Blog</p>
         <div class="review-actions">
           ${goodreadsUrl ? detailLink("Add to Goodreads", goodreadsUrl) : ""}
           ${amazonUrl ? detailLink(book.amazonAffiliate ? "View this book on Amazon · affiliate link" : "View this book on Amazon", amazonUrl, "review-action amazon-action") : ""}

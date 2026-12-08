@@ -1390,11 +1390,18 @@ a:hover {
   box-shadow: 0 9px 28px #352e3a20;
 }
 
-/* REVIEW BOOK COVER CAPTION COLOUR. */
+/* HIGH-CONTRAST REVIEW BOOK COVER CAPTION. */
 .review-cover-frame figcaption {
+  display: table;
+  max-width: calc(100% - 1rem);
+  margin: 0.8rem auto 0;
+  padding: 0.4rem 0.7rem;
+  border-radius: 0.3rem;
+  background: var(--review-caption-bg, #352e3a);
+  color: var(--review-caption-color, #fff);
   font: italic 0.82rem var(--serif);
-  color: #766d76;
-  margin-top: 0.8rem;
+  line-height: 1.4;
+  text-align: center;
 }
 
 .review-facts {
