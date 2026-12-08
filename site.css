@@ -1391,12 +1391,11 @@ a:hover {
 
 /* HIGH-CONTRAST REVIEW BOOK COVER CAPTION. */
 .review-cover-frame figcaption {
-  display: table;
+  display: block;
   max-width: calc(100% - 1rem);
   margin: 0.8rem auto 0;
-  padding: 0.4rem 0.7rem;
-  border-radius: 0.3rem;
-  background: var(--review-caption-bg, #352e3a);
+  padding: 0;
+  background: transparent;
   color: var(--review-caption-color, #fff);
   font: italic 0.82rem var(--serif);
   line-height: 1.4;
