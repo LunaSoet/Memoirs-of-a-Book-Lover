@@ -1333,10 +1333,9 @@ a:hover {
   line-height: 1.08;
 }
 
-/* REVIEW BYLINE COLOUR. */
+/* HIDE THE REVIEW BYLINE. */
 .review-byline {
-  color: #756d76;
-  font: italic 1.05rem var(--serif);
+  display: none !important;
 }
 
 /* REVIEW PAGE ACTION BUTTON COLOURS: normal, hover, and Amazon button. */
